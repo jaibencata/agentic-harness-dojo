@@ -6,11 +6,11 @@ How top practitioners work with coding agents, on one page. Agents: read [INDEX.
 flowchart TB
   subgraph workloop["The working loop"]
     direction LR
-    INS["Instructions: short, enforced in code"] --> PLN["Plan: a spec per change"]
-    PLN --> SUB["Build: parallel agents, one task each"]
-    SUB --> REV["Review and test: outside checks decide"]
-    REV --> TEAM["Ship within review capacity"]
-    TEAM -->|what broke becomes a rule or a check| INS
+    INS["Instructions:<br/>short, enforced in code"] --> PLN["Plan:<br/>a spec per change"]
+    PLN --> SUB["Build: parallel agents,<br/>one task each"]
+    SUB --> REV["Review and test:<br/>outside checks decide"]
+    REV --> TEAM["Ship within<br/>review capacity"]
+    TEAM -->|what broke becomes<br/>a rule or a check| INS
   end
   subgraph across["Across every step"]
     direction LR

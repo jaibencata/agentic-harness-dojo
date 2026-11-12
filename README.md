@@ -5,24 +5,38 @@
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![text: CC BY 4.0](https://img.shields.io/badge/text-CC%20BY%204.0-lightgrey)](playbook/LICENSE.md)
 
-Train your agents, train yourself: a playbook, skills and a harness for coding
-with agents. Works with Claude Code, Codex and any agent that reads `AGENTS.md`.
+**Stay ahead in agentic coding without chasing. Spend your time shipping.**
 
-How top practitioners work with coding agents, as short practices you can act
-on tomorrow. Each one is rated by the strength of its evidence and linked to
-its source at the exact moment. Reviewed weekly: newer evidence replaces older
-advice, for example when a new model changes how instruction files should be
-written.
+Agentic coding changes every month. The engineers getting 10x out of their
+agents keep adapting, and a month without updates leaves your harness behind.
+Keeping up means watching every talk, reading every release note, retuning
+your harness for each new model and trying every new way of working your
+favorite experts share.
+
+This repo does that for you. It follows how top engineers work with agents
+and what frontier labs like Anthropic and OpenAI ship, keeps what holds up,
+and hands you more than notes:
+
+- **a harness to install**: the practices built into instructions,
+  permissions and subagents;
+- **a playbook**: short practices, each rated by its evidence and linked to
+  its source;
+- **skills** you can use on their own.
+
+Reviewed weekly. Works with Claude Code, Codex and any agent that reads
+`AGENTS.md`.
+
+**[Read the playbook](playbook/OVERVIEW.md)** · **[Install the harness](harness/README.md#install)** · **[Browse the skills](skills/)** · **[What changed this week](CHANGELOG.md)**
 
 ```mermaid
 flowchart TB
   subgraph workloop["The working loop"]
     direction LR
-    INS["Instructions: short, enforced in code"] --> PLN["Plan: a spec per change"]
-    PLN --> SUB["Build: parallel agents, one task each"]
-    SUB --> REV["Review and test: outside checks decide"]
-    REV --> TEAM["Ship within review capacity"]
-    TEAM -->|what broke becomes a rule or a check| INS
+    INS["Instructions:<br/>short, enforced in code"] --> PLN["Plan:<br/>a spec per change"]
+    PLN --> SUB["Build: parallel agents,<br/>one task each"]
+    SUB --> REV["Review and test:<br/>outside checks decide"]
+    REV --> TEAM["Ship within<br/>review capacity"]
+    TEAM -->|what broke becomes<br/>a rule or a check| INS
   end
   subgraph across["Across every step"]
     direction LR
@@ -30,6 +44,45 @@ flowchart TB
   end
   across -.-> workloop
 ```
+
+> [!TIP]
+> Using an agent? One line in your `CLAUDE.md` or `AGENTS.md` points it at the playbook. See [Start here](#whats-here).
+
+## Why this exists
+
+Over the past year, my harness has had to change with every model:
+
+1. **Staying on task.** Early agents drifted, and so did I. My first harness
+   was agents that pulled me back when I wandered.
+2. **Code quality.** Models got better at focus but not at restraint, so I
+   added rules: don't over-engineer, check your own work.
+3. **Unlearning.** The next models did that on their own, and those rules
+   became noise. I took them out.
+4. **Parallel work.** Faster models made ten PRs at once possible, and keeping
+   track of them became the bottleneck. I built tools to see where everything
+   stood, until the agent tools caught up.
+5. **Now.** Agents write more code than anyone can read. Review moves to
+   tests, checks and a fresh reviewer, and people still read what matters.
+
+Each new generation of models retired some rules and created a new
+bottleneck. A static harness ages fast, and a stale one can leave today's
+models worse off than no harness at all. Keeping it current is ongoing work,
+and that's what this repo does.
+
+## Lean, and yours to shape
+
+Some repos ship thousands of skills and agents. This one stays small: a
+harness you can't read is hard to maintain and hides what matters, so every
+rule earns its place and stale ones come out.
+
+Skills follow the same rule. The three here, `fresh-review`,
+`notebooklm-sources` and `supply-chain-3d-sim`, are ones I use myself. My
+other skills stay private because they're specific to my business or my
+workflow.
+
+No harness reaches full speed on generic rules. Add your business context
+and build the skills your own workflow needs. This is a framework to
+evolve, not one size fits all.
 
 ## What's here
 
@@ -52,6 +105,14 @@ Before changing how agents work here (instruction files, skills, subagents, hook
 
 ## How a practice earns its row
 
+```mermaid
+flowchart LR
+  SRC["Sources<br/>talks and posts by top engineers,<br/>lab releases and docs, papers"] --> WK{"Weekly review<br/>does it hold up?"}
+  WK -->|kept, rated, credited| PB["Playbook<br/>9 topic pages"]
+  WK -.->|weaker or outdated| OUT["Replaced and rejected<br/>one logged line each"]
+  PB -->|built into| HAR["Harness<br/>AGENTS.md, settings,<br/>subagents, guard"]
+```
+
 - **Evidence first.** Every row links to a public talk, article, doc, repo or
   paper. Two independent sources, or one measured result, make it `strong`.
 - **Practice, not commentary.** One imperative of at most 25 words that a
@@ -64,10 +125,11 @@ The full rules are in [playbook/README.md](playbook/README.md).
 
 ## Credits
 
-The ideas belong to the people who shared them: conference talks, engineering
-blogs from teams shipping with agents, product docs and research papers. Each
-row credits its source, and [playbook/SOURCES.md](playbook/SOURCES.md) lists
-them all.
+The playbook comes from my own research and daily work with coding agents,
+checked against public sources: talks, engineering blogs, product docs and
+research papers. Each practice is paraphrased (quotes stay under 15 words)
+and links to its source; [playbook/SOURCES.md](playbook/SOURCES.md) lists
+them all. The ideas belong to the people who shared them.
 
 See also [awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering),
 a broad reading list on the same subject.
