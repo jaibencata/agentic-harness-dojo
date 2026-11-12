@@ -1,0 +1,40 @@
+# ~/.claude/.gitignore (whitelist): everything is ignored unless re-included below.
+# Runtime data (projects/, history.jsonl, sessions/, plugins/, caches, auto memory,
+# settings.local.json, .credentials.json) therefore never reaches git.
+/*
+!/.gitignore
+!/README.md
+!/.githooks/
+!/CLAUDE.md
+!/AGENTS.md
+!/settings.json
+!/rules/
+!/skills/
+!/agents/
+!/commands/
+!/hooks/
+!/output-styles/
+!/scripts/
+!/knowledge/
+# Opt in only if you use them (and add them to the allow-list in .githooks/pre-commit):
+# !/keybindings.json
+# !/themes/
+# !/workflows/
+
+# Claude-managed folders inside whitelisted ones
+/skills/synced/
+/skills/.trash/
+
+# Junk and secrets at any depth
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+*.log
+*.swp
+.env
+.env.*
+*.pem
+*.key
+*.local.*

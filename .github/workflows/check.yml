@@ -1,0 +1,22 @@
+# The playbook's format and the scripts' tests, on every push and pull request.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playbook format
+        run: python playbook/scripts/kb_check.py
+      - name: INDEX.md is up to date
+        run: python playbook/scripts/kb_check.py --write-index && git diff --exit-code playbook/INDEX.md
+      - name: Script tests
+        run: python -m unittest discover -s playbook/scripts -p 'test_*.py'

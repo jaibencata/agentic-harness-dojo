@@ -1,0 +1,55 @@
+#!/bin/sh
+# Pre-commit guard for the personal layer (~/.claude).
+# It prints file names and rule names, never the matched values.
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+# 1. Allow-list: only these top-level entries may ever be committed (blocks `git add -f` of runtime data).
+allowed='^(\.gitignore|README\.md|CLAUDE\.md|AGENTS\.md|settings\.json|\.githooks/|rules/|skills/|agents/|commands/|hooks/|output-styles/|scripts/|knowledge/)'
+bad=$(echo "$staged" | grep -vE "$allowed")
+[ -n "$bad" ] && { echo "pre-commit: outside the personal-layer allow-list:"; echo "$bad" | sed 's/^/  /'; fail=1; }
+
+# 1b. Never commit local, synced or secret files, even inside allowed folders.
+echo "$staged" | grep -E '(^|/)(settings\.local\.json|CLAUDE\.local\.md|\.credentials\.json)$|(^|/)[^/]*\.local\.[^/]*$|(^|/)\.env(\..*)?$|\.(pem|key|p12)$|^skills/(synced|\.trash)/' \
+  && { echo "pre-commit: the local, synced or secret files above must not be committed"; fail=1; }
+
+# 2. Symlinks must stay inside ~/.claude (no absolute or escaping targets).
+git diff --cached --raw --diff-filter=ACMR | awk '$2 == "120000" {print $6}' | while IFS= read -r f; do
+  t=$(git cat-file -p ":$f")
+  case "$t" in /*|../*|*/../*) echo "pre-commit: symlink $f points outside the repo"; exit 1;; esac
+done || fail=1
+
+# 3. Secrets and 4. machine-specific absolute paths, in added lines only.
+added=$(git diff --cached -U0 --no-color --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+ ')
+echo "$added" | grep -qE '(^|[^A-Za-z0-9])sk-ant-[A-Za-z0-9_-]{20,}|(^|[^A-Za-z0-9])sk-(proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----' \
+  && { echo "pre-commit: something that looks like a token or private key is staged"; fail=1; }
+echo "$added" | grep -qiE '(api[_-]?key|secret|token|passw(or)?d)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"']{12,}' \
+  && { echo "pre-commit: a key/secret/token/password assignment is staged"; fail=1; }
+echo "$added" | grep -qE '(/Users/|/home/)[A-Za-z0-9._-]+/' \
+  && { echo "pre-commit: absolute home path staged; use ~ or \$HOME so it works on other machines"; fail=1; }
+
+# 5. Customer and employer names. The list lives outside the repo and is never committed.
+#    One name per line, '#' for comments. Use distinctive forms (full company name, domain), not common words.
+#    The guard's own folder (.githooks/) is skipped, since it holds tooling, not content.
+names="$HOME/.agent-harness.names"
+if [ ! -f "$names" ]; then
+  echo "pre-commit: $names is missing; create it with one customer or employer name per line (it may be empty)"
+  fail=1
+else
+  pat=$(mktemp)
+  grep -vE '^[[:space:]]*(#|$)' "$names" | tr -d '\r' | sed 's/[[:space:]]*$//' > "$pat"
+  if [ -s "$pat" ]; then
+    hit=$(echo "$staged" | grep -v '^\.githooks/' | while IFS= read -r f; do
+      git diff --cached -U0 --no-color -- "$f" | grep -E '^\+' | grep -vE '^\+\+\+ ' | grep -qiF -f "$pat" && echo "$f"
+    done)
+    [ -n "$hit" ] && { echo "pre-commit: a customer or employer name from $names appears in:"; echo "$hit" | sed 's/^/  /'; fail=1; }
+  fi
+  rm -f "$pat"
+fi
+
+# 6. settings.json must stay valid JSON.
+if echo "$staged" | grep -qx 'settings.json'; then
+  git show :settings.json | python3 -m json.tool >/dev/null 2>&1 || { echo "pre-commit: settings.json is not valid JSON"; fail=1; }
+fi
+exit $fail

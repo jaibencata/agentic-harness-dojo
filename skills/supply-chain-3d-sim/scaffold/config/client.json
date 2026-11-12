@@ -1,0 +1,15 @@
+{
+  "name": "Example Co.",
+  "short": "Example Co.",
+  "title": "Example Co. Week Replay",
+  "tagline": "one week, plan vs floor",
+  "brand": "#1d6b73",
+  "brandLight": "#5fa3ab",
+  "brandDark": "#134a50",
+  "sources": { "C": "call", "W": "files", "A": "assumed" },
+  "sourceNotes": {
+    "C": "from the discovery call (T = transcript line)",
+    "W": "from the planning files the client shared",
+    "A": "assumed for this simulation"
+  }
+}
