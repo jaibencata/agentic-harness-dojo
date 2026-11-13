@@ -6,13 +6,13 @@ staged=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$staged" ] && exit 0
 
 # 1. Allow-list: only these top-level entries may ever be committed (blocks `git add -f` of runtime data).
-allowed='^(\.gitignore|README\.md|CLAUDE\.md|AGENTS\.md|settings\.json|\.githooks/|rules/|skills/|agents/|commands/|hooks/|output-styles/|scripts/|knowledge/)'
+allowed='^(\.gitignore|README\.md|CLAUDE\.md|AGENTS\.md|settings\.json|\.githooks/|rules/|skills/|agents/|commands/|hooks/|output-styles/|scripts/|knowledge/|\.dojo/)'
 bad=$(echo "$staged" | grep -vE "$allowed")
 [ -n "$bad" ] && { echo "pre-commit: outside the personal-layer allow-list:"; echo "$bad" | sed 's/^/  /'; fail=1; }
 
-# 1b. Never commit local, synced or secret files, even inside allowed folders.
-echo "$staged" | grep -E '(^|/)(settings\.local\.json|CLAUDE\.local\.md|\.credentials\.json)$|(^|/)[^/]*\.local\.[^/]*$|(^|/)\.env(\..*)?$|\.(pem|key|p12)$|^skills/(synced|\.trash)/' \
-  && { echo "pre-commit: the local, synced or secret files above must not be committed"; fail=1; }
+# 1b. Never commit local, synced or secret files, or skill-creator test workspaces, even inside allowed folders.
+echo "$staged" | grep -E '(^|/)(settings\.local\.json|CLAUDE\.local\.md|\.credentials\.json)$|(^|/)[^/]*\.local\.[^/]*$|(^|/)\.env(\..*)?$|\.(pem|key|p12)$|^skills/(synced|\.trash)/|^skills/[^/]+-workspace/' \
+  && { echo "pre-commit: the local, synced, workspace or secret files above must not be committed"; fail=1; }
 
 # 2. Symlinks must stay inside ~/.claude (no absolute or escaping targets).
 git diff --cached --raw --diff-filter=ACMR | awk '$2 == "120000" {print $6}' | while IFS= read -r f; do

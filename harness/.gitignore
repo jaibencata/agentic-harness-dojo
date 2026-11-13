@@ -16,6 +16,7 @@
 !/output-styles/
 !/scripts/
 !/knowledge/
+!/.dojo/
 # Opt in only if you use them (and add them to the allow-list in .githooks/pre-commit):
 # !/keybindings.json
 # !/themes/
@@ -24,6 +25,8 @@
 # Claude-managed folders inside whitelisted ones
 /skills/synced/
 /skills/.trash/
+# skill-creator test workspaces, which may hold business data
+/skills/*-workspace/
 
 # Junk and secrets at any depth
 .DS_Store
