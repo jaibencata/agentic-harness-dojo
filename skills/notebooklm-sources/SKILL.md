@@ -57,9 +57,9 @@ NotebookLM is an outside service (Google).
 
 - Every source has its header, and no source runs far past 15,000 words.
 - Every fact has a link or file reference.
-- If `~/.agent-harness.names` exists, run the check below. It skips blank and `#` comment lines, as the guard does, and prints file names only, never the names themselves. Any hit: stop and ask the user.
+- If `~/.agent-harness.names` exists, run the check below. Like the guard, it skips blank and `#` comment lines, drops CRLF endings and leading and trailing spaces, and prints file names only, never the names themselves. Any hit: stop and ask the user.
   ```sh
-  grep -vE '^[[:space:]]*(#|$)' ~/.agent-harness.names | grep -i -l -F -f - ~/NotebookLM/<name>/*.md
+  grep -vE '^[[:space:]]*(#|$)' ~/.agent-harness.names | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | grep -i -l -F -f - ~/NotebookLM/<name>/*.md
   ```
 
 ## 6. Deliver

@@ -38,7 +38,7 @@ if [ ! -f "$names" ]; then
   fail=1
 else
   pat=$(mktemp)
-  grep -vE '^[[:space:]]*(#|$)' "$names" | tr -d '\r' | sed 's/[[:space:]]*$//' > "$pat"
+  grep -vE '^[[:space:]]*(#|$)' "$names" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' > "$pat"
   if [ -s "$pat" ]; then
     hit=$(echo "$staged" | grep -v '^\.githooks/' | while IFS= read -r f; do
       git diff --cached -U0 --no-color -- "$f" | grep -E '^\+' | grep -vE '^\+\+\+ ' | grep -qiF -f "$pat" && echo "$f"

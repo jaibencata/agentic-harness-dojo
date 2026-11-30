@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- A motion-deck deck. Copied from the skill's scaffold: replace every TODO, then add slides from the
+     pattern gallery (<skill>/patterns/index.html). Engine files live in engine/ and are not edited per deck. -->
+<html lang="en" data-world="paper" data-accent="cobalt" data-bg="polyhedra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODO: talk title</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.css" integrity="sha384-if8MdL2mPpInuz+gfwSqWsp0oVymAAWrxIgU35SlqXZzzjvGAQmx91Y+mMGGibpp" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/index.css" integrity="sha384-NST9F93++1eck4FnDE0yqyWiwNNfBoWDI9qHmFymatO15xmb9YIy6A3BP1wUJs2A" crossorigin="anonymous">
+<link rel="stylesheet" href="engine/deck.css">
+<link rel="stylesheet" href="deck.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js": "sha384-9bdc/m98xZLhaPIxVG2gNC2aYWzhRmURsrQYkzArHqsLSVeeqWmrumq2FsPRnJEB",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js": "sha384-3j9YQEXY3lwfCB0T8j+4Y3dnA7/9TTX6SzmSRyT9wMgAxNYsftvmGtTZt1QQVmyH"
+  }
+}
+</script>
+</head>
+<body>
+<div class="viewport">
+<div class="stage">
+  <div class="stage-grid"></div>
+  <div class="bg-layer"></div>
+  <div class="slides">
+
+    <section class="slide l-title" id="title" data-section="00" data-kicker="TODO: talk topic" data-label="Opening">
+      <div class="tag" data-anim="rise">TODO: A talk by …</div>
+      <h1 class="display" data-anim="lines" data-at="0.15">TODO: the claim in plain words</h1>
+      <p class="sub" data-anim="rise" data-at="0.95">TODO: one plain sentence of fact: what this is, its scope or its period.</p>
+      <ul class="meta" data-anim="stagger" data-at="1.25"><li>TODO: context</li><li>TODO: event or week</li><li>TODO: date</li></ul>
+      <svg class="rule" viewBox="0 0 600 8" data-anim="draw" data-at="1.45"><line x1="3" y1="4" x2="597" y2="4"/></svg>
+      <aside class="notes">TODO: what to say on this slide, starting with the bridge from the slide before.</aside>
+    </section>
+
+    <section class="slide l-statement" id="thesis" data-section="00" data-kicker="TODO: talk topic" data-label="Thesis">
+      <h2 class="h2" data-anim="lines">TODO: the one sentence the audience should <span class="u"><svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none"><path data-anim="draw" data-at="1.0" d="M4 10 L 296 10"/></svg>repeat</span>.</h2>
+      <aside class="notes">TODO</aside>
+    </section>
+
+    <section class="slide l-head" id="numbers" data-section="01" data-kicker="TODO: act one" data-label="TODO: numbers">
+      <h2 class="h2" data-anim="blur">TODO: what the numbers show</h2>
+      <p class="lead" data-anim="rise" data-at="0.5">TODO: the scope of these numbers (period, source).</p>
+      <div class="grid-4" data-anim="cascade" data-at="0.7" style="height: 430px">
+        <div class="card stat"><div class="num" data-anim="count" data-to="0" data-at="1.0">0</div><div class="what">TODO: what it counts</div><div class="src">TODO: source</div></div>
+        <div class="card stat"><div class="num" data-anim="count" data-to="0" data-at="1.2">0</div><div class="what">TODO</div><div class="src">TODO</div></div>
+        <div class="card stat"><div class="num" data-anim="count" data-to="0" data-at="1.4">0</div><div class="what">TODO</div><div class="src">TODO</div></div>
+        <div class="card stat"><div class="num" data-anim="count" data-to="0" data-at="1.6">0</div><div class="what">TODO</div><div class="src">TODO</div></div>
+      </div>
+      <aside class="notes">TODO</aside>
+    </section>
+
+    <section class="slide l-closing" id="closing" data-section="02" data-kicker="TODO: closing" data-label="Closing">
+      <div class="kicker" data-anim="rise">TODO: Thank you</div>
+      <h2 class="display mt-m" data-anim="focus" data-at="0.15">TODO: the ask</h2>
+      <div class="ask" data-anim="stagger" data-at="0.8">
+        <div><div class="mono muted">TODO</div><div class="h4 mt-s">TODO</div></div>
+        <div><div class="mono muted">TODO</div><div class="h4 mt-s">TODO</div></div>
+      </div>
+      <aside class="notes">TODO</aside>
+    </section>
+
+  </div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js" integrity="sha384-0PduWGnsKRJBzpu9A/sXL5KEIA1ukwvw/hQ0ygysO756Lfz8NyWKvPuWuwVjdJFX" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" integrity="sha384-++5sT9DVSABtc1XZtcb93Mq1PG0sp9qyiFZKq393rPM85QHjGHCtFM3Yr2f1QOk0" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.76.0/dist/umd/lucide.min.js" integrity="sha384-SqLVISiGDtDPUhfnhM+EXmD92HfpEea4lr7aaZeWQtv0vB6iTz/7NlgSBEvVccfP" crossorigin="anonymous"></script>
+<script src="engine/motion.js"></script>
+<script src="engine/widgets.js"></script>
+<script src="engine/deck.js"></script>
+<script src="deck.js"></script>
+<script type="module" src="engine/bg-polyhedra.js"></script>
+</body>
+</html>

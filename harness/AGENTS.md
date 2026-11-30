@@ -33,7 +33,7 @@ Global instructions for any coding agent: Claude Code, Codex, Cursor or any tool
 ## Engineering defaults
 
 - "Done" means evidence: commands run and their results, test output, or screenshots. An expectation that it works isn't evidence.
-- For UI changes, attach before-and-after screenshots from a real browser or simulator; for a multi-step flow, also a short recording of it in use.
+- For UI changes, attach before-and-after screenshots from a real browser or simulator; for a multi-step flow, also a short recording of it in use (in Claude Code, the `record-evidence` skill).
 - For new tests, include a mutation check in the report: break the new code on purpose, show red, restore it, show green.
 - Never delete, skip or weaken an existing test to make a change pass. If a test looks wrong, leave it and list it under Needs the user.
 - Before opening a PR, get a review in a fresh context: a separate reviewer that sees only the ticket, the diff and the standards (in Claude Code, the `fresh-review` skill).

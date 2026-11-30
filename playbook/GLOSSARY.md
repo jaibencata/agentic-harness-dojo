@@ -36,5 +36,8 @@ Terms the topic pages use, one line each.
 - **Egress:** outbound network traffic; an egress allowlist permits only known hosts.
 - **Auto-review:** Codex's monitor that approves or blocks actions leaving the sandbox, in place of the user.
 - **Instruction files:** AGENTS.md, CLAUDE.md, the .claude/ folder, skills and reviewer config.
+- **Official:** what the maker of a model or agent says about its own product, in its docs, release notes, engineering or launch posts, or on its YouTube channel.
 - **Measured:** backed by a controlled comparison with numbers.
 - **Vendor-reported:** numbers a company published about its own product or work.
+- **As of:** the month of a practice's newest source. Six months later, the practice is re-checked.
+- **Retired:** taken out because it no longer holds or is no longer needed (built in, a default, or done by the model unprompted); one dated line under "Replaced and rejected" keeps the reason and the source.

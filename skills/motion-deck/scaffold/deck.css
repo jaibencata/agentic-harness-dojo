@@ -1,0 +1,7 @@
+/* This deck's own styles: sizes and position overrides for its slides. Engine styles (worlds, type, components,
+   layouts, default positions for stacked windows, stickers and burst tiles) are in engine/deck.css; don't edit
+   that file per deck. Work on the 1920x1080 stage in px, and select by class, not id (the grid view's thumbnails
+   drop ids). Examples:
+   .proof-pile > .window:nth-child(2) { left: 280px; top: 210px; }
+   .tools-burst > :nth-child(3) { left: 54%; top: 14%; }
+*/

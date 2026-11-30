@@ -1,0 +1,6 @@
+{
+  "_how": "Every number and named fact on a slide comes from here. One entry per fact: where it came from (file and line, or URL and date) and a tag: STATED (read in the source), INFERRED (worked out from sources; say how), ASSUMED (no source; say so on the slide or in the notes). Slides repeat the source in a .src line.",
+  "facts": [
+    { "id": "TODO-example", "value": 0, "says": "TODO: what the number counts", "source": "TODO: file:line or URL, date", "tag": "STATED" }
+  ]
+}

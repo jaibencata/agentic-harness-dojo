@@ -36,7 +36,7 @@ flowchart TB
 ## Seven practices with the most impact
 
 1. [INS-01](topics/instructions.md): write only what the agent can't discover; cut repo overviews and /init output. Measured.
-2. [INS-02](topics/instructions.md): enforce must-hold rules in hooks, CI or permissions; rewording them doesn't raise compliance. Measured.
+2. [INS-02](topics/instructions.md): enforce must-hold rules in hooks, CI or permissions; a prose rule is followed most of the time, not always. Measured; whether shorter files help is contested.
 3. [CTX-01](topics/context-and-memory.md): put must-know knowledge in an always-loaded index, not in a skill that may never fire. Measured.
 4. [PLN-01](topics/planning-and-specs.md): no code without a spec saying what it does, how you'll know it works, what it must not break.
 5. [REV-03](topics/review-and-testing.md): weakening a test needs a human, and every new test must fail when its change is reverted. Measured.
@@ -45,6 +45,6 @@ flowchart TB
 
 ## Reading the tables
 
-- **Strength:** strong means two independent sources or one measured result; single means one source; opinion means argued, not shown. Vendor-reported marks numbers a company published about its own work.
-- **Status:** current means follow it; contested means strong sources disagree.
+- **Strength:** official means the maker of a model or agent says it about its own product, in its own docs or posts; strong means two independent sources or one measured result; single means one source; opinion means argued, not shown. Vendor-reported marks numbers a company published about its own work.
+- **Status:** current means follow it; contested means sources of equal weight disagree, or a measured result disagrees with the maker.
 - **Scope:** general, or the one agent a practice applies to; agent-specific mechanics sit in the notes.
