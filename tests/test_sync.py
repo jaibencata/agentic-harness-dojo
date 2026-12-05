@@ -71,12 +71,19 @@ class SyncCases:
         run_git(self.up, "add", "-A")
         run_git(self.up, "commit", "-q", "-m", message)
 
-    def sync(self, expect=0, **env):
+    def sync(self, *args, expect=0, **env):
+        """sync.sh's output; what it wrote to stderr is in self.err."""
         # The ceiling keeps git from finding a repo above the temp folder.
         environ = {"PATH": os.environ["PATH"], "HOME": str(self.home), "GIT_CEILING_DIRECTORIES": str(self.tmp), **env}
-        run = subprocess.run([self.shell, str(self.up / "sync.sh")], env=environ, capture_output=True, text=True)
+        run = subprocess.run([self.shell, str(self.up / "sync.sh"), *args], env=environ, capture_output=True, text=True)
         self.assertEqual(run.returncode, expect, run.stdout + run.stderr)
+        self.err = run.stderr
         return run.stdout
+
+    def allow_ls(self):
+        """A change to this repo's settings.json: one more allow rule."""
+        settings = self.up / "harness/settings.json"
+        settings.write_text(settings.read_text().replace('"allow": [', '"allow": [\n      "Bash(ls)",', 1))
 
     def public(self):
         """{installed path: upstream file} for every file this repo owns, by the README's table."""
@@ -300,6 +307,160 @@ class SyncCases:
         shutil.rmtree(self.up / ".git")
         self.sync(expect=1)
         self.assertFalse(self.claude.exists())
+
+    def test_a_dry_run_changes_nothing_and_says_what_a_sync_would_do(self):
+        out = self.sync("--dry-run")
+        self.assertFalse(self.claude.exists(), "a dry run into an empty home creates nothing")
+        self.assertIn("nothing was changed", out)
+        self.sync()
+        topic = sorted((self.up / "playbook/topics").glob("*.md"))[0]
+        topic.write_text(topic.read_text() + "\nA new line.\n")
+        (self.up / "skills/fresh-review/new-reference.md").write_text("new\n")
+        skill = sorted(p for p in (self.up / "skills").iterdir() if p.is_dir())[-1]
+        shutil.rmtree(skill)
+        self.allow_ls()
+        self.commit("v2")
+        before = snapshot(self.claude)
+        dry = self.sync("--dry-run")
+        self.assertEqual(snapshot(self.claude), before, "a dry run changes nothing, .dojo/ included")
+        self.assertIn("updated  knowledge/topics/" + topic.name, dry)
+        self.assertIn("added    skills/fresh-review/new-reference.md", dry)
+        self.assertIn("    skills/" + skill.name + "/SKILL.md.dropped-", dry)
+        self.assertIn('+"Bash(ls)",', diff_lines(dry))
+        # The sync then does what the dry run said.
+        out = self.sync()
+        changes = lambda text: [line for line in text.splitlines() if line.startswith(("    added", "    updated"))]
+        self.assertEqual(changes(out), changes(dry))
+        self.assertIn('+"Bash(ls)",', diff_lines(out))
+
+    def test_a_pick_syncs_only_the_picked_paths(self):
+        self.sync()
+        topic = sorted((self.up / "playbook/topics").glob("*.md"))[0]
+        old_topic = (self.claude / "knowledge/topics" / topic.name).read_bytes()
+        topic.write_text(topic.read_text() + "\nA new line.\n")
+        review = self.up / "skills/fresh-review/SKILL.md"
+        review.write_text(review.read_text() + "\nA new line.\n")
+        (self.up / "skills/new-skill").mkdir()
+        (self.up / "skills/new-skill/SKILL.md").write_text("new\n")
+        self.commit("v2")
+        dry = self.sync("--dry-run", "skills/new-skill/")
+        self.assertIn("added    skills/new-skill/SKILL.md", dry)
+        self.assertNotIn("topics", dry)
+        self.assertNotIn("fresh-review", dry)
+        self.sync("./skills/new-skill/")
+        self.assertEqual((self.claude / "skills/new-skill/SKILL.md").read_bytes(), b"new\n")
+        self.assertEqual((self.claude / "knowledge/topics" / topic.name).read_bytes(), old_topic, "not picked")
+        self.assertNotEqual((self.claude / "skills/fresh-review/SKILL.md").read_bytes(), review.read_bytes())
+        self.assertIn("picked: skills/new-skill", (self.claude / ".dojo/version").read_text())
+        # The record of the files not picked is kept, so the next full sync updates them as usual.
+        out = self.sync()
+        self.assertIn("updated  knowledge/topics/" + topic.name, out)
+        self.assertIn("updated  skills/fresh-review/SKILL.md", out)
+        self.assertEqual(self.leftovers(), [])
+
+    def test_a_pick_moves_aside_only_the_dropped_files_inside_it(self):
+        self.sync()
+        topic = sorted((self.up / "playbook/topics").glob("*.md"))[-1]
+        skill = sorted(p for p in (self.up / "skills").iterdir() if p.is_dir())[-1]
+        topic.unlink()
+        shutil.rmtree(skill)
+        self.commit("v2")
+        self.sync("playbook")
+        self.assertFalse((self.claude / "knowledge/topics" / topic.name).exists())
+        self.assertTrue((self.claude / "skills" / skill.name / "SKILL.md").exists(), "not picked, so not moved")
+        self.assertIn("skills/" + skill.name + "/SKILL.md\t", (self.claude / ".dojo/owned").read_text())
+        # A dropped skill can be picked by the path it had.
+        self.sync("skills/" + skill.name)
+        self.assertFalse((self.claude / "skills" / skill.name / "SKILL.md").exists())
+        self.assertEqual(len(list((self.claude / "skills" / skill.name).glob("SKILL.md.dropped-*"))), 1)
+        self.assertNotIn("skills/" + skill.name + "/", (self.claude / ".dojo/owned").read_text())
+
+    def test_a_first_pick_installs_only_the_pick(self):
+        self.sync("skills/fresh-review")
+        installed = {p for p in snapshot(self.claude) if not p.startswith(".dojo/")}
+        self.assertEqual(installed, {p for p in self.public() if p.startswith("skills/fresh-review/")},
+                         "no CLAUDE.md, settings.json or other files unless picked")
+
+    def test_shared_files_change_only_when_picked(self):
+        self.sync()
+        self.allow_ls()
+        self.commit("v2")
+        synced = (self.claude / ".dojo/settings.json.synced").read_bytes()
+        out = self.sync("skills/fresh-review")
+        self.assertNotIn("settings.json", out)
+        self.assertEqual((self.claude / ".dojo/settings.json.synced").read_bytes(), synced)
+        out = self.sync("harness/settings.json")
+        self.assertIn('+"Bash(ls)",', diff_lines(out))
+
+    def test_an_unknown_or_empty_pick_or_option_changes_nothing(self):
+        self.sync()
+        before = snapshot(self.claude)
+        self.sync("skills/no-such-skill", expect=1)
+        self.assertIn("installs nothing at skills/no-such-skill", self.err)
+        for empty in ("", "/", "./"):
+            self.sync(empty, expect=1)
+            self.assertIn("an empty path picks nothing", self.err, repr(empty))
+        self.sync("--force", expect=1)
+        self.sync("skills/fresh-review", "--dry-run", expect=1)
+        self.assertEqual(snapshot(self.claude), before)
+
+    def test_claude_md_comes_with_agents_md_and_its_own_pick_only_explains(self):
+        other = self.tmp / "other"
+        out = self.sync("harness/CLAUDE.md", CLAUDE_CONFIG_DIR=str(other))
+        self.assertFalse(other.exists(), "picked alone, it writes nothing, not even .dojo/")
+        self.assertIn("sync harness/AGENTS.md to create it", out)
+        self.sync("harness/AGENTS.md")
+        self.assertEqual((self.claude / "CLAUDE.md").read_bytes(), b"@AGENTS.md\n")
+        self.assertFalse((self.claude / "settings.json").exists())
+        self.write("CLAUDE.md", b"@AGENTS.md\nmine\n")
+        before = snapshot(self.claude)
+        out = self.sync("harness/CLAUDE.md")
+        self.assertEqual(snapshot(self.claude), before, ".dojo/ included")
+        compare = "diff " + str(self.claude / "CLAUDE.md")
+        self.assertIn(compare, out)
+        # Named with harness/AGENTS.md, it still gets its note...
+        self.assertIn(compare, self.sync("harness/AGENTS.md", "harness/CLAUDE.md"))
+        self.assertEqual((self.claude / "CLAUDE.md").read_bytes(), b"@AGENTS.md\nmine\n")
+        # ...and where CLAUDE.md is missing, harness/AGENTS.md creates it, so there's no "missing" note.
+        third = self.tmp / "third"
+        out = self.sync("harness/AGENTS.md", "harness/CLAUDE.md", CLAUDE_CONFIG_DIR=str(third))
+        self.assertEqual((third / "CLAUDE.md").read_bytes(), b"@AGENTS.md\n")
+        self.assertIn("created with the line @AGENTS.md", out)
+        self.assertNotIn("CLAUDE.md: missing", out)
+        self.assertNotIn("Compare it with", out, "the note looks at CLAUDE.md before this sync creates it")
+
+    def test_a_skill_that_was_the_only_pick_can_still_be_dropped(self):
+        self.sync("skills/fresh-review")
+        files = {p for p in snapshot(self.claude) if p.startswith("skills/fresh-review/")}
+        shutil.rmtree(self.up / "skills/fresh-review")
+        self.commit("v2: fresh-review dropped")
+        self.sync("skills/fresh-review")
+        for path in files:
+            self.assertFalse((self.claude / path).exists(), path)
+        self.assertEqual(len([p for p in self.leftovers() if ".dropped-" in p]), len(files))
+        self.assertNotIn("skills/fresh-review/", (self.claude / ".dojo/owned").read_text())
+
+    def test_a_folder_pick_leaves_the_shared_files_alone(self):
+        self.sync()
+        self.allow_ls()
+        self.commit("v2")
+        synced = (self.claude / ".dojo/settings.json.synced").read_bytes()
+        out = self.sync("harness")
+        self.assertNotIn("settings.json", out)
+        self.assertEqual((self.claude / ".dojo/settings.json.synced").read_bytes(), synced)
+        (self.claude / ".gitignore").unlink()
+        self.sync("harness")
+        self.assertFalse((self.claude / ".gitignore").exists(), "shared files go only by their exact names")
+
+    def test_a_pick_without_the_hook_says_how_to_install_it(self):
+        self.claude.mkdir()
+        run_git(self.claude, "init", "-q")
+        run_git(self.claude, "config", "core.hooksPath", ".githooks")
+        (self.home / ".agent-harness.names").touch()
+        out = self.sync("skills/fresh-review", expect=1)
+        self.assertIn("the hook isn't installed", out)
+        self.assertIn("sync.sh harness/.githooks", out)
+        self.assertNotIn("chmod +x", out)
 
 
 # One test class per shell, so a failure names the shell it happened under.

@@ -6,14 +6,21 @@
 Python 3.8 or later, standard library only; no Chrome and no network. The engine and the checks that need a
 browser are tested by the gallery: shoot.py <skill> --page patterns/index.html --check.
 """
+import contextlib
 import copy
+import html
+import io
+import json
 import shlex
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
@@ -189,6 +196,117 @@ class ChromeFiles(Tmp):
         self.assertIsNone(sheet)  # Chrome wrote nothing, so there is no sheet to point to
         self.assertLessEqual(sizes[0][1], 15000)
 
+    def test_an_old_sheet_never_stands_in_for_one_chrome_did_not_write(self):
+        (self.tmp / 'contact.png').write_bytes(b'from an earlier run')
+        with mock.patch.object(subprocess, 'run', lambda *a, **k: subprocess.CompletedProcess(a, 0, '', '')):
+            sheet = shoot.contact_sheet('chrome', self.tmp, self.tmp, [('slide-1.png', '1')])
+        self.assertIsNone(sheet)
+        self.assertFalse((self.tmp / 'contact.png').exists())
+
+
+# a 1x1 PNG: write_apng joins frames without decoding them, so it is all a fake Chrome needs to write
+PNG = (b'\x89PNG\r\n\x1a\n' + shoot.png_chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 0, 0, 0, 0))
+       + shoot.png_chunk(b'IDAT', zlib.compress(b'\x00\x00')) + shoot.png_chunk(b'IEND', b''))
+OLD = b'from an earlier run'
+REPORT = {'slides': [{'n': 1, 'steps': 1, 'durations': [0.1, 0.1]}], 'errors': []}  # 2 stills with --steps, 4 reel frames
+# the last run's files: one of each kind, and a second film. Every OldFiles test starts with all of them
+OUTPUTS = ['report.json', 'contact.png', 'specs.png', 'reel.png', 'film-1.1.png', 'film-1.1-strip.png',
+           'film-2.0-from-1.png', 'film-2.0-from-1-strip.png']
+
+
+class OldFiles(Tmp):
+    """A run deletes the last run's files it would write, and only those, so it never leaves one it didn't write:
+    shoot.py's main() with a fake Chrome."""
+
+    def setUp(self):
+        super().setUp()
+        for name in OUTPUTS:
+            (self.tmp / name).write_bytes(OLD)
+
+    def shoot(self, *args, fail=(), report=True):
+        """Run shoot.py with a Chrome that writes a PNG for every shot but those named in fail, and gives the page's
+        report unless report is False. The exit code and what the run printed."""
+        dom = '<pre id="deck-report">' + html.escape(json.dumps(REPORT)) + '</pre>' if report else ''
+
+        def chrome(exe, profiles, url, size, shot=None, dump=False, **k):
+            if shot:
+                Path(shot).unlink(missing_ok=True)  # as the real chrome() does
+                if Path(shot).name not in fail:
+                    Path(shot).write_bytes(PNG)
+            return dom if dump else ''
+        printed = io.StringIO()
+        argv = ['shoot.py', 'http://127.0.0.1:9/', '--out', str(self.tmp)] + list(args)
+        with mock.patch.multiple(shoot, find_chrome=lambda: 'chrome', chrome=chrome), \
+                mock.patch.object(sys, 'argv', argv), contextlib.redirect_stdout(printed):
+            code = shoot.main()
+        return code, printed.getvalue()
+
+    def assert_only_changed(self, *mine):
+        """Each old file named in mine is gone or this run's; every other old file is still there, untouched."""
+        for name in OUTPUTS:
+            path = self.tmp / name
+            old = path.exists() and path.read_bytes() == OLD
+            self.assertEqual(old, name not in mine, f"{name} {'is still the old one' if old else 'was deleted or changed'}")
+
+    def gone(self, *names):
+        return not any((self.tmp / name).exists() for name in names)
+
+    def test_a_missing_still_leaves_no_old_contact_sheet(self):
+        code, printed = self.shoot('--steps', fail={'slide-1.1.png'})
+        self.assertEqual(code, 1)
+        self.assertTrue(self.gone('contact.png'))
+        self.assert_only_changed('report.json', 'contact.png')
+        self.assertIn('problem: contact.png not made: 1 of 2 stills missing', printed)
+
+    def test_a_missing_chosen_still_leaves_no_old_specs_sheet_and_keeps_the_contact_sheet(self):
+        code, printed = self.shoot('--spec', '1.1', fail={'slide-1.1.png'})
+        self.assertEqual(code, 1)
+        self.assertTrue(self.gone('specs.png'))
+        self.assert_only_changed('report.json', 'specs.png')  # contact.png, the sheet of every step, stays
+        self.assertIn('problem: specs.png not made: 1 of 1 stills missing', printed)
+
+    def test_a_missing_frame_leaves_no_old_film_or_strip(self):
+        code, printed = self.shoot('--film', '1.1', '--frames', '3', fail={'film-1.1-001.png'})
+        self.assertEqual(code, 1)
+        self.assertTrue(self.gone('film-1.1.png', 'film-1.1-strip.png'))
+        self.assert_only_changed('report.json', 'film-1.1.png', 'film-1.1-strip.png')  # the other film stays
+        self.assertIn('problem: film-1.1.png and film-1.1-strip.png not made: 1 of 3 frames missing', printed)
+
+    def test_a_missing_frame_leaves_no_old_reel(self):
+        code, printed = self.shoot('--reel', fail={'reel-0001.png'})
+        self.assertEqual(code, 1)
+        self.assertTrue(self.gone('reel.png'))
+        self.assert_only_changed('report.json', 'reel.png')
+        self.assertIn('problem: reel.png not made: 1 of 4 frames missing', printed)
+
+    def test_a_run_with_no_report_leaves_no_old_report_or_sheet(self):
+        code, printed = self.shoot(report=False)
+        self.assertEqual(code, 1)
+        self.assertTrue(self.gone('report.json', 'contact.png'))
+        self.assert_only_changed('report.json', 'contact.png')
+        self.assertIn('shoot.py: contact.png not made\nsummary: FAILED, no report', printed)
+
+    def test_bad_arguments_stop_the_run_before_it_deletes_anything(self):
+        for args in (['--steps', '--size', '1920,1080'], ['--size', '1920'], ['--film', '1.1', '--frames', '0'],
+                     ['--reel', '--dt', '0'], ['--film', '1.1', '--dt', 'nan'], ['--reel', '--dt', 'inf'],
+                     ['--film', '1.1', '--dt', '1e306'],
+                     ['--film', '1.1\n'], ['--reel', '--film', '1.1']):
+            with self.subTest(args=args), self.assertRaises(SystemExit):
+                self.shoot(*args)
+        self.assert_only_changed()
+
+    def test_a_run_that_makes_no_sheet_leaves_the_sheets_alone(self):
+        self.shoot('--pdf', str(self.tmp / 'deck.pdf'))
+        self.assert_only_changed('report.json')
+
+    def test_full_runs_write_new_sheets_and_films(self):
+        for args in (['--steps'], ['--film', '1.1', '--frames', '3']):
+            code, printed = self.shoot(*args)
+            self.assertEqual(code, 0, printed)
+        self.assert_only_changed('report.json', 'contact.png', 'film-1.1.png', 'film-1.1-strip.png')
+        for name in ('contact.png', 'film-1.1-strip.png'):
+            self.assertEqual((self.tmp / name).read_bytes(), PNG)
+        self.assertIn(b'acTL', (self.tmp / 'film-1.1.png').read_bytes())  # this run's animated PNG
 
 if __name__ == '__main__':
     unittest.main()

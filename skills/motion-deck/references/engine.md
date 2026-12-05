@@ -18,6 +18,8 @@ A refreshed engine can expect markup an older deck lacks. One case: the `.pron` 
 4. `engine/motion.js`, `engine/widgets.js`, `engine/deck.js`, then the deck's `deck.js`;
 5. `engine/bg-polyhedra.js` as a module.
 
+These keep their own licenses: three.js (MIT), lucide (ISC), the Geist fonts (OFL-1.1), and GSAP under GSAP's standard no-charge license (https://gsap.com/standard-license), which is free but not open source. This repo ships none of their files; `tools/vendor.py` copies them into a deck for offline use, so a shared deck carries them under those licenses.
+
 To add a library, pin an exact version on jsDelivr and add its SRI hash:
 
 ```

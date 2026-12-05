@@ -45,6 +45,18 @@ agentic-harness-dojo/sync.sh
 [CHANGELOG.md](../CHANGELOG.md) lists each week's changed files under what sync
 does with them, so you know which ones to merge by hand.
 
+To see what a sync would change without changing anything, or to take only
+part of an update, name the paths as the changelog lists them:
+
+```sh
+agentic-harness-dojo/sync.sh --dry-run
+agentic-harness-dojo/sync.sh skills/motion-deck playbook
+```
+
+Files outside the paths you name stay as they are, and the next full sync
+still updates them. The shared files go only by their exact names, such as
+`harness/settings.json`.
+
 Each file in `~/.claude` has one owner:
 
 | Files | Owner | What sync does |

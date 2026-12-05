@@ -6,6 +6,48 @@ From 2026-W46 on, each week that was published lists the files that changed sinc
 the copy published before it, grouped by what [sync.sh](harness/README.md#install)
 does with them. README.md and this file change every week, so they aren't listed.
 
+## 2026-W49 (2026-11-30 to 2026-12-06)
+
+Parallel agents collide on shared code more than they announce, so work that may touch shared code goes to one agent or runs in sequence (Mediratta et al., Xu et al. and Li et al. on arXiv); whether agent teams at least save time is now contested (Li et al. against Paradigm 3); and Claude Code's worktrees docs give the base-branch and gitignored-file settings that parallel sessions need.
+
+| Page | Change | Why |
+| --- | --- | --- |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | rewritten | Mediratta et al., Xu et al. and Li et al. (arXiv): agents on shared code conflict even when they announce their files; coupled work goes to one agent or runs in sequence |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | added (official, claude-code) | Claude Code's worktrees docs: set the worktree base to the current HEAD for unpushed work, and list gitignored files such as `.env` in `.worktreeinclude` |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | contested (re-check holds on quality) | Li et al. (arXiv) measured agent-chosen concurrency saving time on long coding tasks, against Paradigm 3 and Vals AI; Claude Code's agent-teams docs added |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | re-rated single → strong | Li et al. (arXiv): comparing alternative attempts beat a single attempt |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | evidence added (re-check holds) | OpenAI's Codex subagents docs keep the main agent as orchestrator on GPT-6.2 Sol |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | evidence added | thebeach.dev, "Your agent team is not an org chart" |
+| [Context and memory](playbook/topics/context-and-memory.md) | evidence added (re-check holds) | Drew Breunig on how contexts fail; Claude Code v2.1.333 and v2.1.334 compaction changes; Paradigm 3's rerun after a compaction bug |
+| [Context and memory](playbook/topics/context-and-memory.md) | evidence added | Drew Breunig |
+| [Context and memory](playbook/topics/context-and-memory.md) | evidence added | Hatchery's agent-memory benchmark (self-reported) |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | Ryan McCue on agents writing formal proofs |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | PostgresAI's PGAIBench |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | PostgresAI's PGAIBench |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | Brian Kennedy (ZoomInfo) on LLM judges, METR's incident-investigation note, and a cold-read review study (jonathannen.com) |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | GitHub's Copilot code review post (vendor-reported) |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Bas Nijholt on designing functions for AI, and Kamran Tahir on code mode |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Bas Nijholt |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Addy Osmani's skill evals: a description clause took a skill from 0 of 12 to 12 of 12 firing |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Brian Kennedy (ZoomInfo) and a state-of-AI-evaluation post (pengandy.com) |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Claude Code v2.1.335's harness and prompt audits |
+| [Instructions](playbook/topics/instructions.md) | evidence added | Dwayne McDaniel (GitGuardian) on hooks against leaked secrets; Codex CLI 0.173.0 lets a failed hook block the tool |
+| [Instructions](playbook/topics/instructions.md) | evidence added | Claude Code v2.1.335's prompt audit |
+| [Instructions](playbook/topics/instructions.md) | evidence added | Anthropic's Rust migration post: an agent checked old code against a new rule and found more places |
+| [Planning and specs](playbook/topics/planning-and-specs.md) | evidence added | Anthropic's Rust migration post on verification as the bottleneck |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | METR, PostgresAI and Dwayne McDaniel |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | METR's incident-investigation note |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | Claude Code v2.1.333 and v2.1.334: REVIEW.md read from the default branch and from folders |
+| [Team and SDLC](playbook/topics/team-and-sdlc.md) | evidence added | Momentic's customer story on OpenAI's site |
+
+Diagram redrawn on subagents-and-parallel only, the one page that gained a row; it stays at 12 nodes.
+
+**Files changed since 2026-W48:**
+
+- Replaced when you sync: `harness/rules/claude-code.md`, `playbook/GLOSSARY.md`, `playbook/INDEX.md`, `playbook/LICENSE.md`, `playbook/OVERVIEW.md`, `playbook/SOURCES.md`, `playbook/scripts/kb_check.py`, `playbook/topics/autonomy-and-safety.md`, `playbook/topics/context-and-memory.md`, `playbook/topics/instructions.md`, `playbook/topics/models-and-cost.md`, `playbook/topics/planning-and-specs.md`, `playbook/topics/review-and-testing.md`, `playbook/topics/skills-tools-mcp.md`, `playbook/topics/subagents-and-parallel.md`, `playbook/topics/team-and-sdlc.md`, `skills/arch-diagram/LICENSE` (new), `skills/arch-diagram/SKILL.md` (new), `skills/arch-diagram/examples/example-architecture.drawio` (new), `skills/arch-diagram/examples/example-deployment.drawio` (new), `skills/arch-diagram/examples/example-er.drawio` (new), `skills/arch-diagram/examples/example-flowchart.drawio` (new), `skills/arch-diagram/examples/example-layers.drawio` (new), `skills/arch-diagram/examples/example-sequence.drawio` (new), `skills/arch-diagram/examples/example-swimlane.drawio` (new), `skills/arch-diagram/examples/src/_common.py` (new), `skills/arch-diagram/examples/src/architecture.py` (new), `skills/arch-diagram/examples/src/deployment.py` (new), `skills/arch-diagram/examples/src/er.py` (new), `skills/arch-diagram/examples/src/flowchart.py` (new), `skills/arch-diagram/examples/src/layers.py` (new), `skills/arch-diagram/examples/src/sequence.py` (new), `skills/arch-diagram/examples/src/swimlane.py` (new), `skills/arch-diagram/references/layout-budget.md` (new), `skills/arch-diagram/references/library.md` (new), `skills/arch-diagram/references/primitives-core.md` (new), `skills/arch-diagram/references/rubric.md` (new), `skills/arch-diagram/references/style.md` (new), `skills/arch-diagram/references/type-architecture.md` (new), `skills/arch-diagram/references/type-deployment.md` (new), `skills/arch-diagram/references/type-er.md` (new), `skills/arch-diagram/references/type-flowchart.md` (new), `skills/arch-diagram/references/type-layers.md` (new), `skills/arch-diagram/references/type-sequence.md` (new), `skills/arch-diagram/references/type-swimlane.md` (new), `skills/arch-diagram/scripts/check_drawio.py` (new), `skills/arch-diagram/scripts/ddio.py` (new), `skills/arch-diagram/scripts/export.py` (new), `skills/arch-diagram/tests/test_arch_diagram.py` (new), `skills/fresh-review/SKILL.md`, `skills/motion-deck/references/engine.md`, `skills/motion-deck/references/pitfalls.md`, `skills/motion-deck/tools/shoot.py`, `skills/motion-deck/tools/test_tools.py`, `skills/ticket-ready/SKILL.md` (new)
+- Merge by hand: `harness/settings.json`
+- Not installed: `LICENSE`, `harness/README.md`, `sync.sh`, `tests/test_sync.py`
+
 ## 2026-W48 (2026-11-23 to 2026-11-29)
 
 Passing tests are weak proof that a port is right, so treat the running old system as the spec (Anthropic's Rust migration, Tomassetti, AWS); on build and port tasks, agent teams buy speed, not quality (Paradigm 3, Vals AI); and telling a sandboxed agent what it may do, and to stop and report what it lacks, cut reaching outside to about 2% or less on current Claude models (Anthropic's Siren study).
@@ -16,6 +58,7 @@ Passing tests are weak proof that a port is right, so treat the running old syst
 | [Context and memory](playbook/topics/context-and-memory.md) | added (strong) | Paradigm 3 and Philipp Schmid: on long tasks, restart in a fresh session from a handoff file instead of compacting |
 | [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | added (strong) | Paradigm 3 and Vals AI: agent teams finish sooner but don't score higher |
 | [Instructions](playbook/topics/instructions.md) | added (official) | Anthropic's Siren study on Claude models: describe the sandbox and ask the agent to stop and report what it lacks; drop "search thoroughly" and broad-authority wording |
+| [Instructions](playbook/topics/instructions.md) | added (official) | Anthropic's Opus 5 guide: lower effort doesn't shorten replies, a short instruction does; lead with the outcome |
 | [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | added (strong) | Ray Amjad, Armin Ronacher and RoboNuggets: at each model release, replay past tasks with harness parts removed |
 | [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | added (official) | Anthropic's skill guide, with RoboNuggets: write a skill from a finished, corrected session, then refine it after each use |
 | [Team and SDLC](playbook/topics/team-and-sdlc.md) | added (official, claude-code) | Claude Ship docs and Anthropic's launch post: turn its agents on one at a time, spend capped, approvals in observe mode first |

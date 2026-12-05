@@ -26,7 +26,7 @@ Terms the topic pages use, one line each.
 - **Orchestrator:** the agent or script that starts other agents and collects their results.
 - **Worktree:** an extra git working copy of the same repo, so parallel agents don't overwrite each other.
 - **State machine:** code that fixes a workflow's steps, allowed transitions, retries and end condition.
-- **Spec:** a short written description of a change: what it does, how you'll know it works, what it must not break.
+- **Spec:** a short written description of a change: what changes, how you'll check that it works, and what has to keep working.
 - **Interpolative software:** software close to what models saw in training, so a few sentences can specify it.
 - **Fresh context:** a session that hasn't seen the author's work and gets only the ticket, the diff and the standards.
 - **In-memory fake:** a lightweight stand-in for a real service, used to keep tests fast and deterministic.

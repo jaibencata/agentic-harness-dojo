@@ -13,7 +13,7 @@ or, for a living page such as docs, the month it was last read ("Claude Code doc
 checked Nov 2026"). A practice is as of its newest source. --due lists the practices
 due for a re-check, six months after their newest source or the "Re-checked <month>"
 in their note, oldest first. --today sets the date the checks count from.
-A job's plist pins its playbook's knowledge folder in $KB_ROOT: --root then defaults to it,
+A scheduled run can pin the knowledge folder in $KB_ROOT: --root then defaults to it,
 and any other --root is refused. Standard library only.
 """
 
@@ -546,7 +546,7 @@ def render_index(topics):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Check the knowledge base format.")
-    pin = os.environ.get("KB_ROOT")  # set by a job's plist
+    pin = os.environ.get("KB_ROOT")  # set by a scheduled run
     parser.add_argument("--root", type=lambda text: Path(text).expanduser(),  # the folder checked is the one used
                         default=Path(pin or Path(__file__).resolve().parent.parent),
                         help="the knowledge folder (default: $KB_ROOT, else the folder above this script)")

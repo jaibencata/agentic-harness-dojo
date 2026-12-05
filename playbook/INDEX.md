@@ -2,30 +2,30 @@
 
 | Page | Summary | Practices | Last reviewed |
 | --- | --- | --- | --- |
-| [autonomy-and-safety](topics/autonomy-and-safety.md) | Hand a step to an agent only when it is checkable and bounded; scope credentials, cap launches, and trust nothing the agent can edit. | 12 | 2026-11-29 |
-| [context-and-memory](topics/context-and-memory.md) | Keep must-know knowledge in a small always-loaded index, load the rest just in time, and revise memory from past sessions. | 5 | 2026-11-29 |
-| [instructions](topics/instructions.md) | What belongs in AGENTS.md or CLAUDE.md, which rules to enforce in code instead, and which lines to delete as models improve. | 8 | 2026-11-29 |
+| [autonomy-and-safety](topics/autonomy-and-safety.md) | Hand a step to an agent only when it is checkable and bounded; scope credentials, cap launches, and trust nothing the agent can edit. | 12 | 2026-12-04 |
+| [context-and-memory](topics/context-and-memory.md) | Keep must-know knowledge in a small always-loaded index, load the rest just in time, and revise memory from past sessions. | 5 | 2026-12-03 |
+| [instructions](topics/instructions.md) | What belongs in AGENTS.md or CLAUDE.md, which rules to enforce in code instead, and which lines to delete as models improve. | 9 | 2026-12-03 |
 | [models-and-cost](topics/models-and-cost.md) | Measure cost and time per task beside pass rate; try lower effort first; Claude Code starts on Opus 5.5 medium, Codex on GPT-6.2 Sol. | 5 | 2026-11-29 |
-| [planning-and-specs](topics/planning-and-specs.md) | Write a short spec before any code, check its rules against each other, size it to how novel the work is, and review the plan first. | 10 | 2026-11-29 |
-| [review-and-testing](topics/review-and-testing.md) | Outside checks, not the agent, decide when work is done; CI settles facts, claims are checked, reviewers are benchmarked. | 12 | 2026-11-29 |
-| [skills-tools-mcp](topics/skills-tools-mcp.md) | Give agents a few generic tools with short, loud output; build what traces show they need; vet skills like dependencies. | 12 | 2026-11-29 |
-| [subagents-and-parallel](topics/subagents-and-parallel.md) | One independent task, spec and repo copy per agent; split by context, never by role or persona; workflow in code; typed results. | 9 | 2026-11-29 |
-| [team-and-sdlc](topics/team-and-sdlc.md) | Size agent output to review and merge capacity, set rigor by what failure costs, and chain agents from bug report to deploy watch. | 10 | 2026-11-29 |
+| [planning-and-specs](topics/planning-and-specs.md) | Write a short spec before any code, check its rules against each other, size it to how novel the work is, and review the plan first. | 10 | 2026-12-03 |
+| [review-and-testing](topics/review-and-testing.md) | Outside checks, not the agent, decide when work is done; CI settles facts, claims are checked, reviewers are benchmarked. | 12 | 2026-12-03 |
+| [skills-tools-mcp](topics/skills-tools-mcp.md) | Give agents a few generic tools with short, loud output; build what traces show they need; vet skills like dependencies. | 12 | 2026-12-03 |
+| [subagents-and-parallel](topics/subagents-and-parallel.md) | One independent task, spec and repo copy per agent; split by context, never by role or persona; workflow in code; typed results. | 10 | 2026-12-03 |
+| [team-and-sdlc](topics/team-and-sdlc.md) | Size agent output to review and merge capacity, set rigor by what failure costs, and chain agents from bug report to deploy watch. | 10 | 2026-12-03 |
 
 ### autonomy-and-safety
 
 - AUT-01 — Automate a step only if it is checkable, bounded by an attempt cap, traceable, and a human can take over. (current, strong, general, as of Nov 2026)
 - AUT-02 — Widen autonomy per action in stages: investigate, act with approval, act alone; promote an action when its mistakes are cheap, caught, and rare. (current, single, general, as of Nov 2026)
-- AUT-03 — Shrink the blast radius: each agent gets its own scoped credentials, ideally injected by a proxy outside its environment, and no production or customer data. (current, strong, general, as of Nov 2026)
+- AUT-03 — Shrink the blast radius: each agent gets its own scoped credentials, ideally injected by a proxy outside its environment, and no production or customer data. (current, strong, general, as of Dec 2026)
 - AUT-04 — Never trust-list a script, hook or command whose target the agent can edit; it can swap the code after approval. (current, strong, general, as of Nov 2026)
-- AUT-05 — Gate network egress: an allowlist of known hosts, with a pre-tool hook or proxy that blocks or asks before any new destination. (current, strong, general, as of Nov 2026)
-- AUT-06 — When an agent reviews a PR, load its instructions from the base branch, and have a human read every change to instruction files. (current, strong, general, as of Nov 2026)
+- AUT-05 — Gate network egress: an allowlist of known hosts, with a pre-tool hook or proxy that blocks or asks before any new destination. (current, strong, general, as of Dec 2026)
+- AUT-06 — When an agent reviews a PR, load its instructions from the base branch, and have a human read every change to instruction files. (current, strong, general, as of Dec 2026)
 - AUT-07 — Grant an unattended Claude Code run each permission by name; for calls a person must answer, have a PreToolUse hook return `defer`. (current, official, claude-code, as of Nov 2026)
 - AUT-08 — Write Claude Code Bash allow rules with a space before a trailing wildcard (`Bash(ls *)`), never attached (`Bash(ls*)`) or inside a variable's value. (current, official, claude-code, as of Nov 2026)
 - AUT-09 — Never blindly retry an agent action that timed out: check the real state first; give each side effect an ID so retries can't repeat it. (current, strong, general, as of Nov 2026)
 - AUT-10 — Cap what unattended agents can start: a fair launch queue, a concurrency limit per shared resource, a token budget, and auto-off after repeated failures. (current, strong, general, as of Nov 2026)
 - AUT-11 — Feed event-triggered agents from a durable event queue: dedupe by source ID, one active worker per queue, and a repeat alert joins the open investigation. (current, strong, general, as of Nov 2026)
-- AUT-12 — In Claude Code, use auto mode instead of approving each command or skipping checks; put must-never actions in deny rules, trusted infrastructure in `autoMode.environment`. (current, official, claude-code, as of Nov 2026)
+- AUT-12 — In Claude Code, use auto mode instead of approving each command or skipping checks; put must-never actions in deny rules, trusted infrastructure in `autoMode.environment`. (current, official, claude-code, as of Dec 2026)
 
 ### context-and-memory
 
@@ -33,7 +33,7 @@
 - CTX-02 — Keep task state out of long-term memory: to-dos and progress notes live with the task; promote only durable preferences and proven workflows. (current, strong, general, as of Nov 2026)
 - CTX-03 — Schedule a memory pass that rereads past session logs and corrects, merges and links the agent's notes, rather than only appending to them. (current, strong, general, as of Nov 2026)
 - CTX-04 — Tag each fact in shared context with its source and as-of time, reject stale or unsourced ones, and never count agents reading it as independent. (current, single, general, as of Nov 2026)
-- CTX-05 — On long tasks, restart in a fresh session from a handoff file (goal, verified decisions, exact paths) instead of compacting one long session. (current, strong, general, as of Nov 2026)
+- CTX-05 — On long tasks, restart in a fresh session from a handoff file (goal, verified decisions, exact paths) instead of compacting one long session. (current, strong, general, as of Nov 2026, re-checked Dec 2026)
 
 ### instructions
 
@@ -45,6 +45,7 @@
 - INS-06 — Log agent failures and reviewer pushback with reasons, and on a schedule fold the repeats into rules, skills or tools. (current, strong, general, as of Nov 2026)
 - INS-07 — Lint against agent-written comments, or audit them into an ADR, a fixed design, a test name or a deletion; agents copy the workarounds comments justify. (current, strong, general, as of Nov 2026)
 - INS-08 — Tell a sandboxed agent what its sandbox allows, and to stop and report anything it lacks; cut 'search thoroughly' and broad-authority wording. (current, official, general, as of Nov 2026)
+- INS-09 — Ask Opus 5.x for short replies: lower effort cuts its thinking, not its reply length; say what to cut and what to keep. (current, official, general, as of Nov 2026)
 
 ### models-and-cost
 
@@ -56,7 +57,7 @@
 
 ### planning-and-specs
 
-- PLN-01 — No code without a short written spec: what the change does, how you'll know it works, what it must not break. (current, strong, general, as of Nov 2026)
+- PLN-01 — Write a short spec before any code: what changes, how you'll check that it works, and what has to keep working. (current, strong, general, as of Nov 2026)
 - PLN-02 — Review the plan before the diff: read it yourself, then have a second agent critique it before any code is written. (current, single, general, as of Oct 2026)
 - PLN-03 — Size the spec to novelty: a few sentences for well-trodden (interpolative) software; detail, checkpoints and steering for software unlike anything public. (current, opinion, general, as of Nov 2026)
 - PLN-04 — Check the design of any feature that calls an LLM yourself: agents reach for regex or keyword rules where a model call fits. (current, opinion, general, as of Nov 2026)
@@ -71,13 +72,13 @@
 
 - REV-01 — End each agent loop on an outside check (tests, a benchmark, a fresh reviewer), never on the agent's own verdict. (current, strong, general, as of Nov 2026)
 - REV-02 — Review consequential changes in a fresh context that sees only the ticket, the diff and the standards; the author never grades its own work. (current, strong, general, as of Nov 2026)
-- REV-03 — Make checks hard to game: weakening or deleting a test needs a human, and each new test must fail when its change is reverted. (current, strong, general, as of Nov 2026)
+- REV-03 — Make checks hard to game: weakening or deleting a test needs a human, and each new test must fail when its change is reverted. (current, strong, general, as of Dec 2026)
 - REV-04 — Run fast checks automatically after every agent edit (lint, types, affected tests), and set lint to maximum strictness from day one. (current, strong, general, as of Nov 2026)
 - REV-05 — Give agents a self-contained test environment: in-memory fakes or local mocks of every service and third-party API, so they verify without live systems. (current, strong, general, as of Nov 2026)
 - REV-06 — Benchmark review and coding agents on your own past incidents and the PRs that caused them, over repeated runs, not synthetic bugs. (current, strong, general, as of Nov 2026)
 - REV-07 — Make each builder attach a recording of the feature in use with its test results, and watch it yourself, full screen, before approving. (current, strong, general, as of Nov 2026)
 - REV-08 — Split review: deterministic checks settle every fact a source of truth can prove; the review agent gets judgment and a list of what CI covers. (current, strong, general, as of Nov 2026)
-- REV-09 — Check every 'tests passed' or 'done' claim against what the agent actually ran, or rerun the checks yourself; never take its report on trust. (current, strong, general, as of Nov 2026)
+- REV-09 — Check every 'tests passed' or 'done' claim against what the agent actually ran, or rerun the checks yourself; never take its report on trust. (current, strong, general, as of Dec 2026)
 - REV-10 — Send review and verifier findings back to the builder that wrote the change, with capped rounds, not to a fresh agent. (current, single, general, as of Nov 2026)
 - REV-11 — Scope each Codex Security scan: name the component, keep a shared knowledge base of architecture and protections, and run verify-fix before merging a patch. (current, official, codex, as of Nov 2026)
 - REV-12 — Run several reviewers with different prompts and models, try to disprove each finding, and post only the confident ones that survive. (current, strong, general, as of Nov 2026)
@@ -94,26 +95,27 @@
 - SKL-08 — Vet a third-party skill like a dependency: trace what it fetches and installs, pin remote prompts, run it sandboxed, diff your instruction files and hooks. (current, single, general, as of Nov 2026)
 - SKL-09 — Grade agent evals on the end state with deterministic checks first; calibrate any LLM judge against human labels and use another model family. (current, strong, general, as of Nov 2026)
 - SKL-10 — Ablate each skill on your own tasks: keep the exact details the model gets wrong (current APIs, keys, values); cut what it already knows. (current, strong, general, as of Nov 2026)
-- SKL-11 — At each model release, replay past tasks with harness parts removed (subagents, plugins, skills, prompt tricks); keep only what still wins on quality or cost. (current, strong, general, as of Nov 2026)
+- SKL-11 — At each model release, replay past tasks with harness parts removed (subagents, plugins, skills, prompt tricks); keep only what still wins on quality or cost. (current, strong, general, as of Dec 2026)
 - SKL-12 — Write skills from finished sessions: do the task once with the agent, correcting it, then have it write the skill; refine it after each use. (current, official, general, as of Nov 2026)
 
 ### subagents-and-parallel
 
-- SUB-01 — Give each parallel agent one independent task, one spec and its own copy of the repo; keep tightly coupled work in one agent. (current, strong, general, as of Nov 2026)
+- SUB-01 — Give each parallel agent one independent task, spec and repo copy; work that may touch shared code goes to one agent, or runs in sequence. (current, strong, general, as of Nov 2026)
 - SUB-02 — Put the workflow in code: a script or state machine owns order, gates, retries and done-criteria; agents adapt only inside each step. (current, strong, general, as of Nov 2026)
-- SUB-03 — For hard tasks with a reliable check, run several attempts in parallel and keep only the one that passes its check. (current, single, general, as of Oct 2026)
-- SUB-04 — Run builders through one manager session that never writes code: you talk only to it, and cap its builders at what you can follow. (current, single, general, as of Nov 2026)
+- SUB-03 — For hard tasks with a reliable check, run several attempts in parallel and keep only the one that passes its check. (current, strong, general, as of Oct 2026)
+- SUB-04 — Run builders through one manager session that never writes code: you talk only to it, and cap its builders at what you can follow. (current, single, general, as of Nov 2026, re-checked Dec 2026)
 - SUB-05 — Give one merge-queue agent the shared sequences of parallel PRs, such as database migration numbers, and let it order the merges. (current, single, general, as of Nov 2026)
 - SUB-06 — Make subagents return a status (done, partial, stale, unknown) with evidence, and check it in orchestrator code; unknown never counts as done. (current, single, general, as of Nov 2026)
-- SUB-07 — Never give a team, role or persona its own subagent; split by context, so each subagent needs little from the rest. (current, strong, general, as of Nov 2026)
+- SUB-07 — Never give a team, role or persona its own subagent; split by context, so each subagent needs little from the rest. (current, strong, general, as of Dec 2026)
 - SUB-08 — For open-ended bug or vulnerability hunts, add a coordinating swarm to the fixed fan-out: shared findings, peer review and an arbiter of what is new. (current, strong, general, as of Nov 2026)
-- SUB-09 — On build and port tasks, use teams for speed, not quality: at equal tokens one agent matched or beat them; benchmark teams against one. (current, strong, general, as of Nov 2026)
+- SUB-09 — On build and port tasks, use teams for speed, not quality: at equal tokens one agent matched or beat them; benchmark teams against one. (contested, strong, general, as of Dec 2026)
+- SUB-10 — In Claude Code worktrees, set `worktree.baseRef` to `head` for unpushed work, and list gitignored files such as `.env` in `.worktreeinclude`. (current, official, claude-code, as of Dec 2026)
 
 ### team-and-sdlc
 
 - TEAM-01 — Size agent output to review capacity: instrument the pipeline, and spend human review on high-risk changes and cases where checks or reviewers disagree. (current, strong, general, as of Nov 2026)
 - TEAM-02 — Set rigor per system by failure consequences, replacement cost, dependencies and maintenance cost; full rigor where they're high, and estimate high. (current, strong, general, as of Nov 2026)
-- TEAM-03 — Let a bug report start an agent chain: triage, reproduce, fix with before-and-after video, and reply with the PR for a person to check. (current, strong, general, as of Nov 2026)
+- TEAM-03 — Let a bug report start an agent chain: triage, reproduce, fix with before-and-after video, and reply with the PR for a person to check. (current, strong, general, as of Dec 2026)
 - TEAM-04 — Treat merging as the next bottleneck: a merge queue rebases and lands each agent PR once checks pass; track merge time and rebase-CI cost. (current, strong, general, as of Nov 2026)
 - TEAM-05 — Close the CI loop: let the agent read its PR's CI failures and review comments and push fixes until the PR is merge-ready. (current, strong, general, as of Nov 2026)
 - TEAM-06 — Have new engineers keep agent use light in their first month on a codebase, so they learn it before they delegate. (current, single, general, as of Nov 2026)

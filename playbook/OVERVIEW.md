@@ -38,7 +38,7 @@ flowchart TB
 1. [INS-01](topics/instructions.md): write only what the agent can't discover; cut repo overviews and /init output. Measured.
 2. [INS-02](topics/instructions.md): enforce must-hold rules in hooks, CI or permissions; a prose rule is followed most of the time, not always. Measured; whether shorter files help is contested.
 3. [CTX-01](topics/context-and-memory.md): put must-know knowledge in an always-loaded index, not in a skill that may never fire. Measured.
-4. [PLN-01](topics/planning-and-specs.md): no code without a spec saying what it does, how you'll know it works, what it must not break.
+4. [PLN-01](topics/planning-and-specs.md): write a short spec before any code: what changes, how you'll check that it works, and what has to keep working.
 5. [REV-03](topics/review-and-testing.md): weakening a test needs a human, and every new test must fail when its change is reverted. Measured.
 6. [REV-02](topics/review-and-testing.md): review in a fresh context that sees only the ticket, the diff and the standards. Measured.
 7. [TEAM-01](topics/team-and-sdlc.md): size agent output to review capacity; people review the high-risk changes.

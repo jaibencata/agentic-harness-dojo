@@ -329,6 +329,16 @@ def main():
     ap.add_argument('--chrome-off', action='store_true')
     ap.add_argument('--offline', action='store_true', help='block every host but localhost, to test index.offline.html')
     a = ap.parse_args()
+    # checked before the last run's files are deleted: a run that can't write anything must not delete them
+    if a.film and not re.fullmatch(r'[\w-]+\.\d+', a.film):
+        sys.exit('shoot.py: --film takes slide.step, for example 4.2')
+    if a.size and not re.fullmatch(r'\d+x\d+', a.size.lower()):
+        sys.exit('shoot.py: --size takes WIDTHxHEIGHT, for example 1920x1080')
+    # an animated PNG shows a frame for 65.5 s at most, and nan fails both comparisons
+    if a.frames < 1 or (a.dt is not None and not 0 < a.dt <= 65):
+        sys.exit('shoot.py: --frames takes 1 or more, and --dt seconds above 0, at most 65')
+    if a.reel and a.film:
+        sys.exit('shoot.py: --reel and --film are separate runs')
 
     exe = find_chrome()
     if a.offline:
@@ -349,6 +359,20 @@ def main():
         out = Path('shots')
     out = Path(a.out) if a.out else out
     out.mkdir(parents=True, exist_ok=True)
+    # what this run makes besides report.json and its stills or frames. The last run's files are deleted before
+    # Chrome first starts, so a run that stops early or loses a still can't leave one to pass for this run's.
+    stills = a.spec or a.steps or not (a.check or a.pdf)  # stills, when the run is not a reel or a film
+    if a.reel:
+        made = ['reel.png']
+    elif a.film:
+        film = f"film-{a.film}{'-from-' + a.from_slide if a.from_slide else ''}"
+        made = [film + '.png', film + '-strip.png']
+    elif stills:  # chosen stills get their own sheet, so contact.png stays the sheet of every step
+        made = ['specs.png' if a.spec else 'contact.png']
+    else:
+        made = []
+    for f in ['report.json'] + made:
+        (out / f).unlink(missing_ok=True)
     # recordings are big (one PNG per frame): the reel defaults to 800x450 and a frame every 0.15 s
     size = tuple(int(v) for v in (a.size or ('800x450' if a.reel else '960x540' if a.film else '1920x1080')).lower().split('x'))
     if a.dt is None:
@@ -363,6 +387,8 @@ def main():
         rep = read_report(dom)
         if rep is None:
             print('shoot.py: the page never wrote its report. Is the engine loading? Open the deck and look at the console.')
+            if made:
+                print(f"shoot.py: {' and '.join(made)} not made")
             print('summary: FAILED, no report')
             return 1
         # read once the page settled: without WebGL the background module marks it, and it may load after the report
@@ -430,8 +456,6 @@ def main():
                     delays[-1] = 700
             delays[-1] = 2000
         elif a.film:
-            if not re.match(r'^[\w-]+\.\d+$', a.film):
-                sys.exit('shoot.py: --film takes slide.step, for example 4.2')
             for k in range(a.frames):
                 q = {'capture': f'{a.film}@{round(k * a.dt, 3)}', 'chrome': chrome_flag}
                 if a.from_slide:
@@ -439,7 +463,7 @@ def main():
                 jobs.append((url(**q), out / f'film-{a.film}-{k:03d}.png'))
                 delays.append(int(a.dt * 1000))
             delays[-1] = 1200
-        elif a.spec or a.steps or not (a.check or a.pdf):
+        elif stills:
             specs = list(a.spec)
             if not specs:
                 for s in rep['slides']:
@@ -456,29 +480,30 @@ def main():
                 list(pool.map(lambda j: chrome(exe, profiles, j[0], size, shot=str(j[1])), jobs))
             missing = [str(p) for _, p in jobs if not Path(p).exists()]
             problems += [f'no screenshot: {m}' for m in missing]
-            if not missing and (a.reel or a.film):
-                name = 'reel.png' if a.reel else f"film-{a.film}{'-from-' + a.from_slide if a.from_slide else ''}.png"
-                write_apng([p for _, p in jobs], out / name, delays)
+            if missing:
+                problems.append(f"{' and '.join(made)} not made: {len(missing)} of {len(jobs)} "
+                                f"{'frames' if a.reel or a.film else 'stills'} missing")
+            elif a.reel or a.film:
+                write_apng([p for _, p in jobs], out / made[0], delays)
                 strip = ''
                 if a.film:
                     # an image viewer (and the Read tool) shows only an animated PNG's first frame: the strip shows them all
                     sheet = contact_sheet(exe, profiles, out, [(p, f'{k * a.dt:.2f} s') for k, (_, p) in enumerate(jobs)],
-                                          name=Path(name).stem + '-strip')
+                                          name=Path(made[1]).stem)
                     if sheet:
                         strip = f'; every frame on one sheet, to read: {sheet}'
                     else:
-                        problems.append(f"no strip of the film's frames: Chrome didn't write {out / (Path(name).stem + '-strip.png')}")
+                        problems.append(f"no strip of the film's frames: Chrome didn't write {out / made[1]}")
                 for _, p in jobs:
                     Path(p).unlink()
-                print(f'{"reel" if a.reel else "film"}: {out / name} ({len(jobs)} frames, {sum(delays) / 1000:.1f} s, '
-                      f'{(out / name).stat().st_size // 1024} KB){strip}')
-            elif not missing:
-                # chosen stills get their own sheet, so contact.png stays the sheet of every step
+                print(f'{"reel" if a.reel else "film"}: {out / made[0]} ({len(jobs)} frames, {sum(delays) / 1000:.1f} s, '
+                      f'{(out / made[0]).stat().st_size // 1024} KB){strip}')
+            else:
                 sheet = contact_sheet(exe, profiles, out, [(p, Path(p).stem.replace('slide-', '')) for _, p in jobs],
-                                      name='specs' if a.spec else 'contact')
+                                      name=Path(made[0]).stem)
                 print(f'stills: {len(jobs)} in {out}/' + (f', all on one sheet: {sheet}' if sheet else ''))
                 if not sheet:
-                    problems.append(f"no contact sheet: Chrome didn't write {out / ('specs' if a.spec else 'contact')}.png")
+                    problems.append(f"no contact sheet: Chrome didn't write {out / made[0]}")
         summary = f"{len(rep['slides'])} slides, {sum(s['steps'] for s in rep['slides'])} steps"
     finally:
         shutil.rmtree(profiles, ignore_errors=True)
