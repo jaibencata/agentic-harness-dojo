@@ -43,7 +43,9 @@ Diagrams changed by one node each on instructions, planning-and-specs, models-an
 
 **Files changed since 2026-W49:**
 
-- Replaced when you sync: `playbook/INDEX.md`, `playbook/README.md`, `playbook/SOURCES.md`, `playbook/topics/autonomy-and-safety.md`, `playbook/topics/context-and-memory.md`, `playbook/topics/instructions.md`, `playbook/topics/models-and-cost.md`, `playbook/topics/planning-and-specs.md`, `playbook/topics/review-and-testing.md`, `playbook/topics/skills-tools-mcp.md`, `playbook/topics/subagents-and-parallel.md`, `playbook/topics/team-and-sdlc.md`, `skills/fresh-review/SKILL.md`, `skills/record-evidence/SKILL.md`, `skills/record-evidence/profile-template.md`, `skills/record-evidence/sign-in.md`
+- Replaced when you sync: `harness/rules/claude-code.md`, `playbook/INDEX.md`, `playbook/README.md`, `playbook/SOURCES.md`, `playbook/topics/autonomy-and-safety.md`, `playbook/topics/context-and-memory.md`, `playbook/topics/instructions.md`, `playbook/topics/models-and-cost.md`, `playbook/topics/planning-and-specs.md`, `playbook/topics/review-and-testing.md`, `playbook/topics/skills-tools-mcp.md`, `playbook/topics/subagents-and-parallel.md`, `playbook/topics/team-and-sdlc.md`, `skills/fresh-review/SKILL.md`, `skills/record-evidence/SKILL.md`, `skills/record-evidence/profile-template.md`, `skills/record-evidence/sign-in.md`, `skills/slop-free-check/SKILL.md` (new), `skills/slop-free-check/references/channels.md` (new), `skills/slop-free-check/references/full-run.md` (new), `skills/slop-free-check/tools/tells.py` (new), `skills/slop-free-check/tools/test_tells.py` (new), `skills/supply-chain-3d-sim/SKILL.md`, `skills/supply-chain-3d-sim/references/client-value.md`, `skills/supply-chain-3d-sim/references/packaging-and-publishing.md`, `skills/supply-chain-3d-sim/scaffold/config/client.json`, `skills/supply-chain-3d-sim/scaffold/web/src/scenario.js`
+- Merge by hand: `harness/settings.json`
+- Not installed: `LICENSE`, `SECURITY.md` (new)
 
 ## 2026-W49 (2026-11-30 to 2026-12-06)
 

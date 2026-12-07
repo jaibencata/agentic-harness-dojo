@@ -115,7 +115,7 @@
   "autoMode": {
     "environment": [
       "$defaults",
-      "Client work lives in one folder per client, and each client's files belong only to sessions started inside that client's folder."
+      "Work for each customer lives in its own folder, and a customer's files belong only to sessions started inside that customer's folder."
     ],
     "soft_deny": [
       "$defaults",

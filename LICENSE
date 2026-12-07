@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The playbook text in playbook/ is licensed separately under CC BY 4.0; see
-playbook/LICENSE.md.
-
-skills/arch-diagram/ is adapted from drawio-design (Mitchell Stares) and
-diagram-design (Cathryn Lavery), both MIT; their copyright notices and
-license are kept in skills/arch-diagram/LICENSE. The changes made in this
-repository are under the MIT License at the top of this file.

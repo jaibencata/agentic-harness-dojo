@@ -89,13 +89,16 @@ Some repos ship thousands of skills and agents. This one stays small: a
 harness you can't read is hard to maintain and hides what matters, so every
 rule earns its place and stale ones come out.
 
-Skills follow the same rule. The seven here, `arch-diagram`, `fresh-review`,
-`motion-deck`, `notebooklm-sources`, `record-evidence`, `supply-chain-3d-sim`
-and `ticket-ready`, are ones I use myself. My other skills stay private
+Skills follow the same rule. The eight here, `arch-diagram`, `fresh-review`,
+`motion-deck`, `notebooklm-sources`, `record-evidence`, `slop-free-check`,
+`supply-chain-3d-sim` and `ticket-ready`, are ones I use myself. My other skills stay private
 because they're specific to my business or my workflow. `arch-diagram` is
 adapted from Mitchell Stares's drawio-design and Cathryn Lavery's
 diagram-design, both MIT; its folder keeps
 [their license](skills/arch-diagram/LICENSE).
+`slop-free-check` asks the eight questions of Tenex's
+[Stay Slop-Free playbook](https://www.tenex.co/playbooks/stay-slop-free-say-yes-to-these-8-questions)
+in its own words.
 
 > [!IMPORTANT]
 > No harness reaches full speed on generic rules. Add your business context
@@ -107,7 +110,7 @@ diagram-design, both MIT; its folder keeps
 | Folder | What it is |
 | --- | --- |
 | [playbook/](playbook/) | 9 topic pages: instructions, context, planning, subagents, review and testing, skills and MCP, models and cost, autonomy and safety, team workflow |
-| [skills/](skills/) | Agent skills you can use on their own: `arch-diagram` (editable draw.io diagrams), `fresh-review` (review in a fresh context), `motion-deck` (animated web decks to present), `notebooklm-sources`, `record-evidence` (a UI flow on video as review evidence), `supply-chain-3d-sim`, `ticket-ready` (checks that a ticket is ready for an agent) |
+| [skills/](skills/) | Agent skills you can use on their own: `arch-diagram` (editable draw.io diagrams), `fresh-review` (review in a fresh context), `motion-deck` (animated web decks to present), `notebooklm-sources`, `record-evidence` (a UI flow on video as review evidence), `slop-free-check` (keeps AI slop out of messages, docs, decks and designs), `supply-chain-3d-sim`, `ticket-ready` (checks that a ticket is ready for an agent) |
 | [harness/](harness/) | A working agreement to install: `AGENTS.md` for any agent, plus Claude Code extras (rules, subagents by tier, permissions) and a pre-commit guard |
 | [sync.sh](sync.sh) | Installs the harness, the playbook and the skills in `~/.claude`, and updates them without touching your own files ([how](harness/README.md#install)) |
 | [CHANGELOG.md](CHANGELOG.md) | What changed each week, and which files |

@@ -5,7 +5,7 @@ Design rules for the people a replay is built for: ops or supply-chain leaders, 
 ## What makes it valuable
 
 - **The file-vs-floor contrast.** "The file says weeks, the floor says hours" is the idea people get first and remember longest. Keep it the centre of every build.
-- **The card that shows how the file reaches its number.** It adds up the pooled locations, holds, 3PL rows and re-dated past-due POs line by line. That card is the insight a client pays for.
+- **The card that shows how the file reaches its number.** It adds up the pooled locations, holds, 3PL rows and re-dated past-due POs line by line. That card is the insight people value most.
 - **The before/after.** "N late → M late with one Monday move." It is the part people forward, usually as a screenshot.
 - **The information flow as 2D cards with run times.** Plan, MRP, buyers and ERP, each with what it hands to the next.
 - **The 3D for time, cause and effect, and memory.** The 3D is best at showing what went wrong and why, and at being remembered. A 2D diagram is best at showing who supplies, makes, stores and buys. Keep the 3D for what only it does.
@@ -35,7 +35,7 @@ Small slips cost the most: a planner who spots one mismatch distrusts the rest. 
 
 - **A live screen-share works best.** You narrate, so jargon and missing context stop mattering.
 - **A still of the result** for email or slides. `tools/snapshot.mjs` saves one PNG of the end-of-week board with the result card.
-- **The link only after the client agrees** that their data can sit on the host. Expect a security review. The decision belongs to whoever owns the client relationship, not to the build.
+- **The link only after the client agrees** that their data can sit on the host. Expect a security review. The decision belongs to whoever owns the relationship with the client, not to the build.
 - **The file must open offline and behind firewalls.** three.js is bundled, and a 20-second guard explains a stall.
 - **Not tested yet:** corporate mail filters (they often quarantine HTML attachments), older Windows laptops, locked-down browsers and iPhone Safari.
 

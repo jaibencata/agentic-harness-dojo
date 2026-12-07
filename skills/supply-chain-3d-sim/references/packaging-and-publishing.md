@@ -41,7 +41,7 @@ Other hosts work too, since any static host can serve the page. Client facts may
 ## Sharing hygiene
 
 - A client build contains the client's facts and assumptions. Treat it like their files.
-- For demos outside the client relationship (a portfolio, a talk, a new client), show the scaffold's fictional example, rebuilt with its own `client.json`.
+- For demos outside the client relationship (a talk, another team or company), show the scaffold's fictional example, rebuilt with its own `client.json`.
 - Keep the source of a client build in that client's project folder. Don't fork the skill for one client.
 - **Routes, best first:**
   - a live screen-share, where you narrate;

@@ -1,5 +1,5 @@
 // Scenario: every number the week runs on lives here, tagged by source.
-//   C = stated in the discovery call   W = from the client's planning files   A = assumed here
+//   C = stated in a call, meeting or notes   W = from the client's planning files   A = assumed here
 // EXAMPLE CLIENT (fictional): Example Co., canned and bottled drinks. Replace it all with the
 // client's own facts; keep ids in sync with tools/layout.py (sites, piles, lines).
 import { T, DAY } from './core.js';

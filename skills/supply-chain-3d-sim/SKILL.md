@@ -1,17 +1,17 @@
 ---
 name: supply-chain-3d-sim
-description: Build a 3D discrete-event simulation of a client's supply chain from discovery materials (call transcripts, planning spreadsheets, MRP or ERP exports, process maps). The result is one simulated week replayed on a toy-board world (trucks, docks, yards, forklifts, lines, stock piles, shift crews), with the planning files in 2D beside it, plan-vs-floor gaps, Monday moves compared, and one self-contained page that opens on the result and works offline. Use when asked to simulate, model, visualize, replay or "make a 3D model / digital twin" of a customer's supply chain, plant network or operations week.
+description: Build a 3D discrete-event simulation of a business's supply chain (suppliers, plants, warehouses, customers) from its source material (call or meeting transcripts, planning spreadsheets, MRP, ERP, WMS or TMS exports, process maps). The result is one simulated week replayed on a toy-board world (trucks, docks, yards, forklifts, lines, stock piles, shift crews), with the planning files in 2D beside it, plan-vs-floor gaps, Monday moves compared, and one self-contained page that opens on the result and works offline. Use when asked to simulate, model, visualize, replay or "make a 3D model / digital twin" of a supply chain, plant network or operations week.
 ---
 
-# 3D week simulation of a client's supply chain
+# 3D week simulation of a supply chain
 
-The deliverable is one page that replays one simulated week of the client's supply chain. Goods move in 3D: trucks on roads, forklifts in aisles, pallets on piles, products on lines. Information stays in 2D: the planning files are a side panel. The page shows where the client's own files say "fine" while the floor runs out, and it replays the same week with one planner move.
+The deliverable is one page that replays one simulated week of a business's supply chain. Below, that business is "the client": a customer, your own company, or a team you support. Goods move in 3D: trucks on roads, forklifts in aisles, pallets on piles, products on lines. Information stays in 2D: the planning files are a side panel. The page shows where the client's own files say "fine" while the floor runs out, and it replays the same week with one planner move.
 
 The `scaffold/` folder next to this file is a working starter kit with a fictional client. Every build starts by copying it, then replacing the example piece by piece.
 
 ## When it fits, and what to ask first
 
-It fits when the client's problem is flow over time: shortages, late orders, dock queues, a plan that the floor contradicts. It is not a network optimizer or a forecast. If the user only wants a static diagram, use a diagram instead.
+It fits when the client's problem is flow over time: shortages, late orders, dock queues, a plan that the floor contradicts. It is not a network optimizer or a forecast. If the user only wants a static diagram, use a diagram instead. The board has one network shape today: suppliers, plants, warehouses and customers. Another shape, such as parcel hubs, needs a new site template first.
 
 You need some of the following:
 - a call transcript or notes;
