@@ -25,4 +25,5 @@
 
 ## After posting
 
-- The user shares the PR link in: `<a ticket, a channel, or nowhere>`
+- Tickets live in: `<GitHub issues, Linear, Jira, another tracker, or none>`
+- The user shares the PR link in: `<a channel, or nowhere>`

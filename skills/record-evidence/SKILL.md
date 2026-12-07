@@ -1,6 +1,6 @@
 ---
 name: record-evidence
-description: Record a short clip of a multi-step UI flow as review evidence, shrink it under 10 MB, check it, and keep it local; post it to the PR only after the user says yes. Use when a UI change with a multi-step flow is ready for review, or when the user asks for a recording, video or GIF of a feature.
+description: Record a short clip of a multi-step UI flow as review evidence, shrink it under 10 MB, check it, and keep it local; post it to the PR, and link it from the ticket, only after the user says yes. Use when a UI change with a multi-step flow is ready for review, or when the user asks for a recording, video or GIF of a feature.
 ---
 
 # Record evidence
@@ -235,11 +235,34 @@ The clip is deleted with the worktree. The PR comment is the copy that lasts.
    Read every frame and `<flow>-last.png`. If anything isn't test data (names,
    emails, tokens, notifications, other apps), don't post: record again.
    - One exception: if the user signed in as themselves, their own name and
-     email may show. Point them out in step 7.2.
+     email may show. Point them out in step 7.3.
    - Customer data always blocks a post.
    - These frames are only a sample. The user's own viewing is the real check.
-2. Ask the user to watch the clip, and show them `comment.md` and the repo's
-   visibility.
+2. Prepare the ticket comment, unless the profile says the project has no
+   tracker. First move any `ticket.md` from an earlier run aside, as
+   `ticket.md.old`.
+   - Find the ticket: an ID or link in the PR's title, branch or body, such as
+     `ENG-42` or `owner/repo#12`. With none or more than one, ask the user; if
+     there is none, skip the ticket. An older profile may name a ticket on its
+     "shares the PR link in" line: take that as the ticket.
+   - Read its title and URL:
+     - a GitHub issue: `gh issue view <n> --repo <owner/repo> --json title,url`,
+       with the PR's repo for a bare `#n`; for an issue in another repo, read
+       that repo's visibility too;
+     - Linear: the connector's `get_issue`. If the link names a workspace,
+       check that the issue's `url` is in it, as `ticket-ready` does; if not,
+       ask the user.
+     - If no tool here can read it, keep the ID as found, say its title wasn't
+       read, and plan a paste. If the tool can't find it, ask the user. A
+       ticket that can't be read never blocks the PR comment.
+   - Write `<dir>/ticket.md`, one line. Leave as placeholders only the link
+     and, if the PR doesn't exist yet, its number:
+     `Evidence for <owner>/<repo>#<n>: <flow>, <length>, <data>. <test command>: <result>. [Watch the clip](<URL>)`
+3. Ask the user to watch the clip, and show them `comment.md`, the repo's
+   visibility and, for the ticket, its ID, title and URL (or that they weren't
+   read), how it will be posted
+   (step 8), its repo's visibility if that differs, and `ticket.md` word for
+   word. Their yes covers both comments.
    - Read the visibility live from GitHub, never from a profile:
 
      ```bash
@@ -249,7 +272,7 @@ The clip is deleted with the worktree. The PR comment is the copy that lasts.
    - If gh can't tell you, ask the user.
    - In a public repo anyone can see the clip, and GitHub doesn't document a way
      to delete an upload; say so.
-3. After their yes, run:
+4. After their yes, run:
 
    ```bash
    gh pr comment <number> --repo <owner>/<repo> --body-file <dir>/comment.md --attach CLIP
@@ -258,8 +281,8 @@ The clip is deleted with the worktree. The PR comment is the copy that lasts.
 gh uploads the clip and adds it to the end of the comment. If you are the one
 opening the PR, pass the same `--attach` to `gh pr create` instead.
 
-If a profile names a ticket or a channel for the PR link, say so in the report.
-The user posts the link there. You post the clip only to the PR.
+If a profile names a channel (not a ticket) for the PR link, say so in the
+report. The user posts the link there.
 
 Posting needs:
 
@@ -268,3 +291,26 @@ Posting needs:
 - write access to the repo.
 
 Never upload clips to Slack: share the PR link.
+
+## 8. Link it from the ticket
+
+The ticket gets the one-line comment the user approved in step 7. The PR
+comment stays the only copy: never upload the clip to the ticket. Run this
+step only if the post in 7.4 succeeded and the yes in 7.3 covered a
+`ticket.md` written in this run.
+
+1. Fill in `ticket.md`'s placeholders and change nothing else: the link is the
+   URL `gh pr comment` printed, or the PR's URL when the clip went in with
+   `gh pr create`.
+2. Post it the way the project's tracker allows (the profile may name it):
+   - a GitHub issue, in the repo of the URL shown in 7.3:
+
+     ```bash
+     gh issue comment <number> --repo <the ticket's owner/repo> --body-file <dir>/ticket.md
+     ```
+
+   - Linear, Jira or another tracker: its connector's comment tool, if this
+     session has one;
+   - otherwise, show `ticket.md` and ask the user to paste it.
+3. In the report, give the ticket comment's URL, or say it waits for the user
+   to paste it. The link opens only for people who can see the repo.

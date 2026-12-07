@@ -61,7 +61,7 @@ Their other sessions are live in that browser, so open nothing else.
 ## Who is on screen
 
 If the user signed in as themselves, their own name and email can show. A post
-is allowed then only with their explicit OK in step 7.2. Customer data always
+is allowed then only with their explicit OK in step 7.3. Customer data always
 blocks a post.
 
 ## Staging

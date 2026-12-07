@@ -6,6 +6,45 @@ From 2026-W46 on, each week that was published lists the files that changed sinc
 the copy published before it, grouped by what [sync.sh](harness/README.md#install)
 does with them. README.md and this file change every week, so they aren't listed.
 
+## 2026-W50 (2026-12-07 to 2026-12-13)
+
+Pick models on your own tasks at your real budget and harness, since leaderboard gaps flip with budget, harness and grader (Fidian, Bhatti and Vaddina on arXiv, BAIR's FrontierCS 2); when you can't yet say what done looks like, iterate in small steps and spec or automate only once you can (Justin McCarthy, MotherDuck, Jason Fried); tell the agent to check the reason you give for a change against the repository before it edits (TPR-Bench on arXiv); vet third-party skills and MCP servers like dependencies (AWS, Ben Chaim); a bare shell harness beat first-party harnesses on frontier models (Freehand on arXiv); Anthropic's honeytoken tripwires caught most sandbox escapes in replay; Claude Code v2.1.336 and v2.1.337 add a subagent wait cap, `background: false` for skills, and auto mode that asks instead of refusing.
+
+| Page | Change | Why |
+| --- | --- | --- |
+| [Planning and specs](playbook/topics/planning-and-specs.md) | added (strong) | Justin McCarthy (Diffusion), Joseph Machado (MotherDuck) and Jason Fried (Every): when done is unclear, iterate in small steps or prototypes; spec it fully, or automate it, only once you can say what done looks like |
+| [Models and cost](playbook/topics/models-and-cost.md) | added (strong) | Fidian's benchmark-grader audit, Bhatti and Vaddina (arXiv) and FrontierCS 2 (BAIR): pick models on your own tasks at the budget and harness you'll use |
+| [Instructions](playbook/topics/instructions.md) | added (strong) | Sun, TPR-Bench (arXiv): tell the agent to check the reason you give for a change against the repository before it edits |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | rewritten, re-rated single → strong | AWS's MadPot post and Ben Chaim: vet third-party skills and MCP servers like dependencies (trace fetches and installs, pin prompts and tool definitions, sandbox, diff) |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | IBM Technology on vibe and agentic coding |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | IBM Technology on agent sandboxes; the SQLite release post (HackerNoon) |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | IBM Technology on agent sandboxes; Anthropic's honeytokens post, as a note on tripwires |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | Tejas Kumar (IBM) on building a harness from an empty loop; Claude Code v2.1.336's subagent wait cap |
+| [Autonomy and safety](playbook/topics/autonomy-and-safety.md) | evidence added | Claude Code v2.1.337: auto mode asks instead of refusing, and `claude -p` exits 1 when auto mode can't check an action |
+| [Instructions](playbook/topics/instructions.md) | evidence added | Alexander Sklar and Roberth Karman (Microsoft): deny rules in admin-owned config the agent can't edit |
+| [Instructions](playbook/topics/instructions.md) | evidence added | Will Larson (lethain.com) on removing bug classes with lints |
+| [Planning and specs](playbook/topics/planning-and-specs.md) | note added | Michal Przadka, and dfArena (arXiv): unattended runs log assumptions; vague clarifying answers hurt |
+| [Planning and specs](playbook/topics/planning-and-specs.md) | evidence added | Justin McCarthy (Diffusion) |
+| [Models and cost](playbook/topics/models-and-cost.md) | evidence added | Tejas Kumar (IBM) on prompt caching; Google's API post on caching |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Freehand (arXiv); Claude Code v2.1.336 |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | note added (official) | Claude Code v2.1.337: `background: false` keeps a skill in the conversation |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Tejas Kumar (IBM) on capping tool results |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | uncledata on eval repeats and scorer audits; pstack's eval playbook |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | pstack's eval playbook and its prose-pruning rule |
+| [Skills, tools and MCP](playbook/topics/skills-tools-mcp.md) | evidence added | Justin McCarthy (Diffusion) on re-testing loops and skills at each model release |
+| [Context and memory](playbook/topics/context-and-memory.md) | evidence added | Matt Pocock's `handoff` skill: a handoff starts with the date and time, and the next agent re-checks state |
+| [Context and memory](playbook/topics/context-and-memory.md) | evidence added | Tejas Kumar (IBM) on phases in fresh contexts |
+| [Review and testing](playbook/topics/review-and-testing.md) | evidence added | the SQLite release post (HackerNoon) |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | evidence added | Tejas Kumar (IBM): gates, phases and budgets stay in your own code |
+| [Subagents and parallel work](playbook/topics/subagents-and-parallel.md) | evidence added | Fidian: best-of-N against a weak grader inflates the pass rate |
+| [Team and SDLC](playbook/topics/team-and-sdlc.md) | evidence added | IBM Technology on choosing vibe or agentic coding by risk |
+
+Diagrams changed by one node each on instructions, planning-and-specs, models-and-cost (each stays at 12 nodes) and skills-tools-mcp. Nothing was replaced, contested or retired, so `OVERVIEW.md` is unchanged.
+
+**Files changed since 2026-W49:**
+
+- Replaced when you sync: `playbook/INDEX.md`, `playbook/README.md`, `playbook/SOURCES.md`, `playbook/topics/autonomy-and-safety.md`, `playbook/topics/context-and-memory.md`, `playbook/topics/instructions.md`, `playbook/topics/models-and-cost.md`, `playbook/topics/planning-and-specs.md`, `playbook/topics/review-and-testing.md`, `playbook/topics/skills-tools-mcp.md`, `playbook/topics/subagents-and-parallel.md`, `playbook/topics/team-and-sdlc.md`, `skills/fresh-review/SKILL.md`, `skills/record-evidence/SKILL.md`, `skills/record-evidence/profile-template.md`, `skills/record-evidence/sign-in.md`
+
 ## 2026-W49 (2026-11-30 to 2026-12-06)
 
 Parallel agents collide on shared code more than they announce, so work that may touch shared code goes to one agent or runs in sequence (Mediratta et al., Xu et al. and Li et al. on arXiv); whether agent teams at least save time is now contested (Li et al. against Paradigm 3); and Claude Code's worktrees docs give the base-branch and gitignored-file settings that parallel sessions need.

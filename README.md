@@ -50,11 +50,15 @@ flowchart TB
 
 ## This week
 
-**2026-W49** (2026-11-30 to 2026-12-06):
+**2026-W50** (2026-12-07 to 2026-12-13):
 
-- Parallel agents collide on shared code more than they announce, so work that may touch shared code goes to one agent or runs in sequence (Mediratta et al., Xu et al. and Li et al. on arXiv).
-- Whether agent teams at least save time is now contested (Li et al. against Paradigm 3).
-- Claude Code's worktrees docs give the base-branch and gitignored-file settings that parallel sessions need.
+- Pick models on your own tasks at your real budget and harness, since leaderboard gaps flip with budget, harness and grader (Fidian, Bhatti and Vaddina on arXiv, BAIR's FrontierCS 2).
+- When you can't yet say what done looks like, iterate in small steps and spec or automate only once you can (Justin McCarthy, MotherDuck, Jason Fried).
+- Tell the agent to check the reason you give for a change against the repository before it edits (TPR-Bench on arXiv).
+- Vet third-party skills and MCP servers like dependencies (AWS, Ben Chaim).
+- A bare shell harness beat first-party harnesses on frontier models (Freehand on arXiv).
+- Anthropic's honeytoken tripwires caught most sandbox escapes in replay.
+- Claude Code v2.1.336 and v2.1.337 add a subagent wait cap, `background: false` for skills, and auto mode that asks instead of refusing.
 
 See what changed, and which files a sync updates, in [CHANGELOG.md](CHANGELOG.md).
 

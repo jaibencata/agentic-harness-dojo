@@ -8,6 +8,7 @@ any mistake in the summary is ours.
 
 | Source | Cited on |
 | --- | --- |
+| [Ableidinger](https://youtu.be/h4tHDFCPmQE) | [autonomy-and-safety](topics/autonomy-and-safety.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Agrawal](https://youtu.be/D_4Rn6uLdQM) | [instructions](topics/instructions.md), [review-and-testing](topics/review-and-testing.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Amjad](https://youtu.be/CmmrdJwji-Y) | [autonomy-and-safety](topics/autonomy-and-safety.md), [skills-tools-mcp](topics/skills-tools-mcp.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Amjad](https://youtu.be/DRNbxPk9Ab8) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
@@ -42,15 +43,18 @@ any mistake in the summary is ours.
 | [Kanat-Alexander](https://youtu.be/bU5gDVyu_28) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Katz](https://youtu.be/7Y4sbZgBdnc) | [autonomy-and-safety](topics/autonomy-and-safety.md), [instructions](topics/instructions.md), [models-and-cost](topics/models-and-cost.md), [skills-tools-mcp](topics/skills-tools-mcp.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Kennedy](https://youtu.be/DQwcuXgAIA0) | [review-and-testing](topics/review-and-testing.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [Kerrison](https://youtu.be/iR4Cy-RURbo) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
 | [Khan](https://youtu.be/iK9gmxXyBR0) | [instructions](topics/instructions.md), [models-and-cost](topics/models-and-cost.md), [review-and-testing](topics/review-and-testing.md) |
 | [Konda](https://youtu.be/DxP5aW4VknQ) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Kormos](https://youtu.be/_4Ph2dhmUFI) | [autonomy-and-safety](topics/autonomy-and-safety.md), [planning-and-specs](topics/planning-and-specs.md), [review-and-testing](topics/review-and-testing.md), [subagents-and-parallel](topics/subagents-and-parallel.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Kotyal](https://youtu.be/0EnLxIbAvYk) | [planning-and-specs](topics/planning-and-specs.md) |
+| [Kumar](https://youtu.be/hUCn9ZnXujQ) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md), [models-and-cost](topics/models-and-cost.md), [skills-tools-mcp](topics/skills-tools-mcp.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Kundel and Guo](https://youtu.be/IPh9YsWvDQk) | [models-and-cost](topics/models-and-cost.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Lloyd](https://youtu.be/0LeT996Hz3E) | [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Lloyd](https://youtu.be/nKjPBAw_N_0) | [instructions](topics/instructions.md), [models-and-cost](topics/models-and-cost.md), [review-and-testing](topics/review-and-testing.md) |
 | [Martin](https://youtu.be/wrfbI5eyLAI) | [context-and-memory](topics/context-and-memory.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Martinez](https://youtu.be/xs-ob87TTzg) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md) |
+| [McCarthy](https://youtu.be/1S4hx3wgvBE) | [planning-and-specs](topics/planning-and-specs.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [McDaniel](https://youtu.be/HIVVDNNb_24) | [autonomy-and-safety](topics/autonomy-and-safety.md), [instructions](topics/instructions.md) |
 | [Meta](https://youtu.be/_NBx2NNOuA4) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [OpenAI Codex Security](https://youtu.be/gUQN7juxvVI) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
@@ -68,6 +72,7 @@ any mistake in the summary is ours.
 | [Saraev](https://youtu.be/3wCkFtIz88g) | [models-and-cost](topics/models-and-cost.md) |
 | [Saraev](https://youtu.be/QLLuZbuTIRc) | [autonomy-and-safety](topics/autonomy-and-safety.md), [planning-and-specs](topics/planning-and-specs.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Saraev](https://youtu.be/lNum1UFDYn0) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
+| [Sklar and Karman](https://youtu.be/QcRXgSNsgb4) | [instructions](topics/instructions.md) |
 | [Slack](https://youtu.be/Xyb1Bn_L2U4) | [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Tan](https://youtu.be/O_zcc6Xl12g) | [instructions](topics/instructions.md), [review-and-testing](topics/review-and-testing.md) |
 | [Thomas](https://youtu.be/UCL4K36SHp0) | [team-and-sdlc](topics/team-and-sdlc.md) |
@@ -94,11 +99,13 @@ any mistake in the summary is ours.
 | [Anthropic, Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) | [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Anthropic, context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | [context-and-memory](topics/context-and-memory.md) |
 | [Anthropic, folding subagents](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
+| [Anthropic, honeytokens](https://www.anthropic.com/research/honeytokens) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
 | [Anthropic, multiagent systems](https://www.anthropic.com/research/multiagent-systems) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Anthropic, Rust migration](https://www.anthropic.com/research/migrating-api-to-rust) | [autonomy-and-safety](topics/autonomy-and-safety.md), [instructions](topics/instructions.md), [planning-and-specs](topics/planning-and-specs.md), [review-and-testing](topics/review-and-testing.md) |
 | [Anthropic, Siren](https://safeguards.anthropic.com/2026/siren/) | [instructions](topics/instructions.md) |
 | [Antigravity docs](https://antigravity.google/docs/swarm/) | [review-and-testing](topics/review-and-testing.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [AWS](https://www.allthingsdistributed.com/2026/11/aws-emulator-and-the-engineers-job-when-agents-write-the-code.html) | [planning-and-specs](topics/planning-and-specs.md), [review-and-testing](topics/review-and-testing.md) |
+| [AWS, MadPot](https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Claude Code docs](https://code.claude.com/docs/en/agent-teams) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Claude Code docs](https://code.claude.com/docs/en/best-practices) | [instructions](topics/instructions.md) |
 | [Claude Code docs](https://code.claude.com/docs/en/code-mode) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
@@ -125,10 +132,14 @@ any mistake in the summary is ours.
 | [dltHub](https://dlthub.com/blog/data-engineering-autonomy-moment) | [review-and-testing](topics/review-and-testing.md) |
 | [Edgee](https://www.edgee.ai/blog/posts/switching-llms-mid-conversation-is-a-ski-rental-problem) | [models-and-cost](topics/models-and-cost.md) |
 | [Factory](https://factory.com/news/frontier-harness) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [Fidian](https://fidian.ai/blog/benchmarking-the-benchmarks/) | [models-and-cost](topics/models-and-cost.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Framer](https://framer.com/blog/harness-2/) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [Fried, Every](https://every.to/podcast/why-jason-fried-isn-t-buying-the-saaspocalypse) | [planning-and-specs](topics/planning-and-specs.md) |
+| [FrontierCS 2, BAIR](https://bair.berkeley.edu/blog/2026/12/02/fcs2/) | [models-and-cost](topics/models-and-cost.md) |
 | [Ghinda](https://allaboutcoding.ghinda.com/explain-to-me-in-simple-technical-english/) | [instructions](topics/instructions.md) |
 | [GitHub](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) | [review-and-testing](topics/review-and-testing.md) |
 | [Goedecke](https://www.seangoedecke.com/llms-are-terrible-at-designing-ai-systems/) | [planning-and-specs](topics/planning-and-specs.md) |
+| [Google, Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/) | [models-and-cost](topics/models-and-cost.md) |
 | [Grab](https://engineering.grab.com/how-grab-built-scarlet-blog) | [review-and-testing](topics/review-and-testing.md), [team-and-sdlc](topics/team-and-sdlc.md) |
 | [Hatchery](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | [context-and-memory](topics/context-and-memory.md) |
 | [Hugging Face, harness adapters](https://huggingface.co/blog/harness-adapters-at-scale) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
@@ -138,6 +149,8 @@ any mistake in the summary is ours.
 | [jurajb.dev](https://jurajb.dev/coding-agents-mostly-waiting/) | [models-and-cost](topics/models-and-cost.md) |
 | [Karpathy](https://x.com/karpathy/status/2105819303471976479) | [instructions](topics/instructions.md) |
 | [Lethain](https://lethain.com/passing-100-prs-in-a-week/) | [review-and-testing](topics/review-and-testing.md) |
+| [Lethain, security](https://lethain.com/security-strategy/) | [instructions](topics/instructions.md) |
+| [Machado, MotherDuck](https://motherduck.com/blog/why-one-shotting-doesnt-work-data-engineering-joseph-machado/) | [planning-and-specs](topics/planning-and-specs.md) |
 | [Martin](https://dylanamartin.com/2026/11/19/moving-into-ai-product-engineering.html) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
 | [McCue](https://ryanmccue.ca/writing/coding-agents-formal-proofs/) | [review-and-testing](topics/review-and-testing.md) |
 | [METR](https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md) |
@@ -162,9 +175,13 @@ any mistake in the summary is ours.
 | [Paradigm 3](https://www.paradigm3.org/research/swarms) | [context-and-memory](topics/context-and-memory.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [pengandy.com](https://pengandy.com/blog/2026/evals/) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Perplexity](https://www.perplexity.ai/hub/blog/self-improving-skills) | [instructions](topics/instructions.md) |
+| [Pocock, handoff skill](https://github.com/mattpocock/skills/blob/b2fb44151ea2afdfc7a15b5928eff495285e2dc4/skills/productivity/handoff/SKILL.md) | [context-and-memory](topics/context-and-memory.md) |
 | [postgres.ai](https://postgres.ai/blog/20261123-pgaibench) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md) |
 | [PostHog](https://posthog.com/blog/how-to-benchmark-ai-agents) | [review-and-testing](topics/review-and-testing.md) |
 | [Pragmatic Engineer, incident.io](https://blog.pragmaticengineer.com/the-pulse-details-of-incident-ios-ai-spend/) | [models-and-cost](topics/models-and-cost.md), [team-and-sdlc](topics/team-and-sdlc.md) |
+| [Przadka](https://www.michalprzadka.com/blog/factory-worker) | [planning-and-specs](topics/planning-and-specs.md) |
+| [pstack eval playbook](https://github.com/cursor/plugins/blob/dc596cc050ee187d0a3d67360e764e4c8238f543/harness/pstack/claude-code/skills/poteto-mode/playbooks/eval.md) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [pstack no-prose](https://github.com/cursor/plugins/blob/dc596cc050ee187d0a3d67360e764e4c8238f543/harness/pstack/claude-code/skills/no-prose/SKILL.md) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Replit](https://frontier.replit.com/throwing-headcount-at-the-problem/) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Rosen](https://x.com/JoshARosen/status/2117687393213932003) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Runta](https://runta.com/blog/introducing-frontierharness-eval-v1-1/) | [models-and-cost](topics/models-and-cost.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
@@ -172,6 +189,7 @@ any mistake in the summary is ours.
 | [Schmid](https://www.philschmid.de/code-mode) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Schmid](https://www.philschmid.de/gemini-4-neon-context-engineering) | [context-and-memory](topics/context-and-memory.md), [instructions](topics/instructions.md) |
 | [Schmid](https://www.philschmid.de/mcp-2027) | [autonomy-and-safety](topics/autonomy-and-safety.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [SQLite, HackerNoon](https://hackernoon.com/the-last-human-release-of-sqlite) | [autonomy-and-safety](topics/autonomy-and-safety.md), [review-and-testing](topics/review-and-testing.md) |
 | [Stewart, Every](https://every.to/source-code/what-karl-marx-would-say-about-my-coding-agents) | [planning-and-specs](topics/planning-and-specs.md), [review-and-testing](topics/review-and-testing.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Storybook](https://storybook.js.org/blog/storybook-11-beta/) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Stripe](https://stripe.dev/blog/stripe-integration-evals-methodology) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
@@ -180,6 +198,7 @@ any mistake in the summary is ours.
 | [The Register](https://www.theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345) | [models-and-cost](topics/models-and-cost.md) |
 | [thebeach.dev](https://thebeach.dev/posts/agent-human-team-topology-roles/) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Tomassetti](https://tomassetti.me/legacy-modernization-llms-measured/) | [planning-and-specs](topics/planning-and-specs.md) |
+| [uncledata](https://uncledata.substack.com/p/semantic-layer-evals-agents-and-me) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [v2.1.321](https://github.com/anthropics/claude-code/releases/tag/v2.1.321) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
 | [v2.1.323](https://github.com/anthropics/claude-code/releases/tag/v2.1.323) | [autonomy-and-safety](topics/autonomy-and-safety.md), [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [v2.1.325](https://github.com/anthropics/claude-code/releases/tag/v2.1.325) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
@@ -191,6 +210,8 @@ any mistake in the summary is ours.
 | [v2.1.333](https://github.com/anthropics/claude-code/releases/tag/v2.1.333) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md) |
 | [v2.1.334](https://github.com/anthropics/claude-code/releases/tag/v2.1.334) | [autonomy-and-safety](topics/autonomy-and-safety.md), [context-and-memory](topics/context-and-memory.md) |
 | [v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335) | [instructions](topics/instructions.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [v2.1.336](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) | [autonomy-and-safety](topics/autonomy-and-safety.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
+| [v2.1.337](https://github.com/anthropics/claude-code/releases/tag/v2.1.337) | [autonomy-and-safety](topics/autonomy-and-safety.md), [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Vals AI](https://www.vals.ai/blog/multi-agent-vibe-code-bench) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Vals AI](https://www.vals.ai/blogs/reasoning-effort) | [models-and-cost](topics/models-and-cost.md) |
 | [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) | [context-and-memory](topics/context-and-memory.md) |
@@ -207,8 +228,12 @@ any mistake in the summary is ours.
 | [arXiv 2602.11988](https://arxiv.org/abs/2602.11988) | [instructions](topics/instructions.md) |
 | [arXiv 2605.10039](https://arxiv.org/abs/2605.10039) | [instructions](topics/instructions.md) |
 | [arXiv 2606.09935](https://arxiv.org/abs/2606.09935) | [autonomy-and-safety](topics/autonomy-and-safety.md) |
+| [Bhatti and Vaddina](https://arxiv.org/abs/2612.06816) | [models-and-cost](topics/models-and-cost.md) |
+| [dfArena](https://arxiv.org/abs/2612.04701) | [planning-and-specs](topics/planning-and-specs.md) |
+| [Freehand](https://arxiv.org/abs/2612.02442) | [skills-tools-mcp](topics/skills-tools-mcp.md) |
 | [Im](https://arxiv.org/abs/2611.14581) | [review-and-testing](topics/review-and-testing.md) |
 | [Khatri](https://arxiv.org/abs/2607.27250) | [instructions](topics/instructions.md) |
 | [Li et al.](https://arxiv.org/abs/2610.10263) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
 | [Mediratta et al.](https://arxiv.org/abs/2611.00314) | [subagents-and-parallel](topics/subagents-and-parallel.md) |
+| [Sun, TPR-Bench](https://arxiv.org/abs/2612.01056) | [instructions](topics/instructions.md) |
 | [Xu et al.](https://arxiv.org/abs/2607.04697) | [subagents-and-parallel](topics/subagents-and-parallel.md) |

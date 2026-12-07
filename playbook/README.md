@@ -122,6 +122,12 @@ runs it on every push to main and every pull request.
    "Re-checked <month>" and what was found, which restarts its six months.
    Finding nothing newer never retires a practice.
    `scripts/kb_check.py --due` lists the practices that are due.
+10. **Pitch is not evidence.** When the speaker, the host or a sponsor of a
+    talk or post sells or has a stake in a product it discusses, a claim that
+    tells you to buy or adopt it or a rival, says it does better, or rests
+    only on its seller's numbers about it adds or changes nothing. Advice that
+    needs neither that product nor a rival is rated like anyone's. A maker's
+    word on its own product, on its own channel, follows `official` instead.
 
 ## License
 
